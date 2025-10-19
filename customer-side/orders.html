@@ -1,0 +1,1841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:;">
+<title>Saute and Simmer - My Orders</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+    :root {
+        --primary-color: #d32f2f;
+        --primary-light: #ff6659;
+        --primary-dark: #9a0007;
+        --secondary-color: #ffebee;
+        --accent-color: #8d6e63;
+        --text-color: #333333;
+        --light-text: #ffffff;
+        --shadow-color: rgba(0, 0, 0, 0.1);
+        --background-color: #f9f9f9;
+        --success-color: #4caf50;
+        --warning-color: #ff9800;
+        --danger-color: #f44336;
+    }
+    
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    
+    body {
+        font-family: 'Poppins', sans-serif;
+        background-color: var(--secondary-color);
+        color: var(--text-color);
+        min-height: 100vh;
+    }
+    
+    /* Header Styles */
+    header {
+        background-color: var(--light-text);
+        box-shadow: 0 2px 10px var(--shadow-color);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+    }
+    
+    .header-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 5%;
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+    
+    /* Navigation styles */
+    .nav-container {
+        display: flex;
+        align-items: center;
+        flex-grow: 1;
+    }
+    
+    .logo {
+        height: 50px;
+        margin-right: 40px;
+    }
+    
+    .nav-links {
+        display: flex;
+        list-style: none;
+        margin-left: 0;
+    }
+    
+    .nav-links li {
+        margin-right: 30px;
+    }
+    
+    .nav-links a {
+        text-decoration: none;
+        color: var(--text-color);
+        font-weight: 500;
+        transition: color 0.3s ease;
+        position: relative;
+    }
+    
+    .nav-links a:hover,
+    .nav-links a.active {
+        color: var(--primary-color);
+    }
+    
+    .nav-links a::after {
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: -5px;
+        left: 0;
+        background-color: var(--primary-color);
+        transition: width 0.3s ease;
+    }
+    
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+        width: 100%;
+    }
+    
+    /* Profile dropdown styles */
+    .profile-dropdown {
+        position: relative;
+        display: inline-block;
+    }
+    
+    .profile-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background-color: var(--primary-color);
+        color: var(--light-text);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+    }
+    
+    .profile-icon:hover {
+        background-color: var(--primary-dark);
+    }
+    
+    .dropdown-content {
+        display: none;
+        position: absolute;
+        right: 0;
+        background-color: var(--light-text);
+        min-width: 160px;
+        box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+        z-index: 1;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+    
+    .dropdown-content a {
+        color: var(--text-color);
+        padding: 12px 16px;
+        text-decoration: none;
+        display: block;
+        transition: background-color 0.3s ease;
+    }
+    
+    .dropdown-content a:hover {
+        background-color: #f1f1f1;
+        color: var(--primary-color);
+    }
+    
+    .profile-dropdown:hover .dropdown-content {
+        display: block;
+    }
+    
+    /* Order Confirmation Form */
+    .order-confirmation {
+        display: grid;
+        grid-template-columns: 1fr 350px;
+        gap: 30px;
+        max-width: 1400px;
+        margin: 40px auto;
+        padding: 0 5%;
+    }
+    
+    .order-details {
+        background-color: var(--light-text);
+        border-radius: 15px;
+        padding: 30px;
+        box-shadow: 0 10px 20px var(--shadow-color);
+    }
+    
+    .order-title {
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+        color: var(--primary-color);
+    }
+    
+    .order-info {
+        margin-bottom: 20px;
+    }
+    
+    .order-info-row {
+        display: flex;
+        margin-bottom: 10px;
+    }
+    
+    .order-info-label {
+        width: 150px;
+        font-weight: 500;
+    }
+    
+    .order-info-value {
+        flex: 1;
+    }
+    
+    .order-items {
+        margin-bottom: 20px;
+    }
+    
+    .order-items-title {
+        font-size: 1.2rem;
+        margin-bottom: 15px;
+        color: var(--primary-color);
+    }
+    
+    .order-item {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 10px;
+        padding-bottom: 10px;
+        border-bottom: 1px dashed #ddd;
+    }
+    
+    .order-item:last-child {
+        border-bottom: none;
+    }
+    
+    .order-item-name {
+        font-weight: 500;
+    }
+    
+    .order-item-price {
+        font-weight: 500;
+    }
+    
+    .order-total {
+        margin-top: 20px;
+        padding-top: 20px;
+        border-top: 2px solid #ddd;
+    }
+    
+    .order-total-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 10px;
+    }
+    
+    .order-total-label {
+        font-weight: 500;
+    }
+    
+    .order-total-value {
+        font-weight: 600;
+    }
+    
+    .order-grand-total {
+        font-size: 1.2rem;
+        color: var(--primary-color);
+    }
+    
+    /* Customer Form */
+    .customer-form {
+        background-color: var(--light-text);
+        border-radius: 15px;
+        padding: 30px;
+        box-shadow: 0 10px 20px var(--shadow-color);
+    }
+    
+    .form-title {
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+        color: var(--primary-color);
+    }
+    
+    .form-group {
+        margin-bottom: 20px;
+    }
+    
+    .form-label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 500;
+    }
+    
+    .form-input {
+        width: 100%;
+        padding: 12px 15px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        font-family: 'Poppins', sans-serif;
+    }
+    
+    .form-input:focus {
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 2px rgba(211, 47, 47, 0.2);
+        outline: none;
+    }
+    
+    .form-input.error {
+        border-color: #f44336;
+    }
+    
+    .error-message {
+        color: #f44336;
+        font-size: 0.85rem;
+        margin-top: 5px;
+        display: none;
+    }
+    
+    .error-message.visible {
+        display: block;
+    }
+    
+    .form-select {
+        width: 100%;
+        padding: 12px 15px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        font-family: 'Poppins', sans-serif;
+        background-color: var(--light-text);
+        cursor: pointer;
+    }
+    
+    .form-select:focus {
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 2px rgba(211, 47, 47, 0.2);
+        outline: none;
+    }
+    
+    .form-textarea {
+        width: 100%;
+        padding: 12px 15px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        font-family: 'Poppins', sans-serif;
+        resize: vertical;
+        min-height: 100px;
+    }
+    
+    .form-textarea:focus {
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 2px rgba(211, 47, 47, 0.2);
+        outline: none;
+    }
+    
+    .form-actions {
+        margin-top: 30px;
+        text-align: center;
+    }
+    
+    .form-actions .btn {
+        width: 100%;
+        padding: 12px;
+    }
+    
+    /* Order History */
+    .order-history {
+        max-width: 1400px;
+        margin: 40px auto;
+        padding: 0 5%;
+    }
+    
+    .order-history-title {
+        font-size: 1.8rem;
+        margin-bottom: 30px;
+        color: var(--primary-color);
+        text-align: center;
+    }
+    
+    .order-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 30px;
+    }
+    
+    .order-card {
+        background-color: var(--light-text);
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 10px 20px var(--shadow-color);
+        transition: transform 0.3s ease;
+    }
+    
+    .order-card:hover {
+        transform: translateY(-10px);
+    }
+    
+    .order-card-header {
+        padding: 20px;
+        border-bottom: 1px solid #eee;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .order-number {
+        font-weight: 600;
+        color: var(--primary-color);
+    }
+    
+    .order-date {
+        font-size: 0.9rem;
+        color: #666;
+    }
+    
+    .order-card-body {
+        padding: 20px;
+    }
+    
+    .order-card-info {
+        margin-bottom: 15px;
+    }
+    
+    .order-card-info-row {
+        display: flex;
+        margin-bottom: 8px;
+    }
+    
+    .order-card-label {
+        width: 120px;
+        font-weight: 500;
+        font-size: 0.9rem;
+    }
+    
+    .order-card-value {
+        flex: 1;
+        font-size: 0.9rem;
+    }
+    
+    .order-card-items {
+        margin-bottom: 15px;
+    }
+    
+    .order-card-items-title {
+        font-size: 1rem;
+        margin-bottom: 10px;
+        color: var(--primary-color);
+    }
+    
+    .order-card-item {
+        font-size: 0.9rem;
+        margin-bottom: 5px;
+    }
+    
+    .order-card-footer {
+        padding: 15px 20px;
+        background-color: #f9f9f9;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .order-card-total {
+        font-weight: 600;
+        color: var(--primary-color);
+    }
+    
+    .order-status {
+        padding: 5px 15px;
+        border-radius: 50px;
+        font-size: 0.8rem;
+        font-weight: 500;
+    }
+    
+    .status-pending {
+        background-color: var(--warning-color);
+        color: var(--light-text);
+    }
+    
+    .status-confirmed {
+        background-color: var(--success-color);
+        color: var(--light-text);
+    }
+    
+    .status-completed {
+        background-color: #2196f3;
+        color: var(--light-text);
+    }
+    
+    .status-cancelled {
+        background-color: var(--danger-color);
+        color: var(--light-text);
+    }
+    
+    /* Order Success */
+    .order-success {
+        text-align: center;
+        padding: 50px 20px;
+        display: none;
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+    
+    .success-icon {
+        font-size: 5rem;
+        color: var(--success-color);
+        margin-bottom: 20px;
+    }
+    
+    .success-title {
+        font-size: 2rem;
+        margin-bottom: 15px;
+        color: var(--success-color);
+    }
+    
+    .success-message {
+        font-size: 1.2rem;
+        margin-bottom: 30px;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    
+    .success-details {
+        background-color: #f9f9f9;
+        max-width: 500px;
+        margin: 0 auto 30px;
+        padding: 20px;
+        border-radius: 10px;
+        text-align: left;
+    }
+    
+    .success-detail-row {
+        display: flex;
+        margin-bottom: 10px;
+    }
+    
+    .success-detail-label {
+        width: 150px;
+        font-weight: 500;
+    }
+    
+    .success-detail-value {
+        flex: 1;
+    }
+    
+    .success-actions {
+        margin-top: 30px;
+    }
+    
+    .success-actions .btn {
+        margin: 0 10px;
+    }
+    
+    /* Empty State */
+    .empty-state {
+        text-align: center;
+        padding: 50px 20px;
+    }
+    
+    .empty-icon {
+        font-size: 5rem;
+        color: #ddd;
+        margin-bottom: 20px;
+    }
+    
+    .empty-title {
+        font-size: 1.5rem;
+        margin-bottom: 15px;
+        color: #666;
+    }
+    
+    .empty-message {
+        font-size: 1rem;
+        margin-bottom: 30px;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+        color: #888;
+    }
+    
+    /* Button Styles */
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 500;
+        border-radius: 9999px;
+        padding: 0.5rem 1.25rem;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        text-decoration: none;
+    }
+
+    .btn-primary {
+        background: linear-gradient(to right, var(--primary-color), var(--primary-dark));
+        color: var(--light-text);
+        border: none;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn-primary:hover {
+        background: linear-gradient(to right, var(--primary-dark), var(--primary-color));
+        transform: translateY(-2px);
+        box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    .btn-outline {
+        background: transparent;
+        color: var(--primary-color);
+        border: 2px solid var(--primary-color);
+    }
+
+    .btn-outline:hover {
+        background-color: rgba(211, 47, 47, 0.1);
+        transform: translateY(-2px);
+    }
+    
+    .new-order-btn {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 30px;
+    }
+    
+    /* Catering Package Styles */
+    .catering-packages {
+        margin-bottom: 30px;
+    }
+    
+    .package-title {
+        font-size: 1.2rem;
+        margin-bottom: 15px;
+        color: var(--primary-color);
+    }
+    
+    .package-cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+    }
+    
+    .package-card {
+        background-color: #f9f9f9;
+        border-radius: 10px;
+        padding: 15px;
+        border: 2px solid transparent;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    
+    .package-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 5px 15px var(--shadow-color);
+    }
+    
+    .package-card.selected {
+        border-color: var(--primary-color);
+        background-color: var(--secondary-color);
+    }
+    
+    .package-name {
+        font-weight: 600;
+        margin-bottom: 5px;
+        color: var(--primary-color);
+    }
+    
+    .package-price {
+        font-weight: 500;
+        margin-bottom: 10px;
+    }
+    
+    .package-description {
+        font-size: 0.9rem;
+        color: #666;
+        margin-bottom: 10px;
+    }
+    
+    .package-inclusions {
+        font-size: 0.85rem;
+    }
+    
+    .package-inclusions-title {
+        font-weight: 500;
+        margin-bottom: 5px;
+    }
+    
+    .package-inclusion-item {
+        margin-bottom: 3px;
+        padding-left: 15px;
+        position: relative;
+    }
+    
+    .package-inclusion-item::before {
+        content: '•';
+        position: absolute;
+        left: 0;
+        color: var(--primary-color);
+    }
+    
+    /* Quantity Editor */
+    .quantity-editor {
+        display: flex;
+        align-items: center;
+        margin-top: 10px;
+    }
+    
+    .quantity-btn {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background-color: #f1f1f1;
+        border: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-size: 1.2rem;
+        transition: all 0.3s ease;
+    }
+    
+    .quantity-btn:hover {
+        background-color: #e0e0e0;
+    }
+    
+    .quantity-input {
+        width: 60px;
+        text-align: center;
+        margin: 0 10px;
+        padding: 5px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+    }
+    
+    /* Event Details */
+    .event-details {
+        margin-bottom: 20px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid #eee;
+    }
+    
+    .event-details-title {
+        font-size: 1.2rem;
+        margin-bottom: 15px;
+        color: var(--primary-color);
+    }
+    
+    .event-time-inputs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+    }
+</style>
+</head>
+<body>
+<!-- Header -->
+<header>
+    <div class="header-container">
+        <div class="nav-container">
+            <img src="/images/redlogo.png" alt="Saute and Simmer Logo" class="logo">
+            
+            <ul class="nav-links" id="nav-links">
+                <li><a href="/customer-side/homepage.html">Home</a></li>
+                <li><a href="/customer-side/meals.html">Meal Sets</a></li>
+                <li><a href="/customer-side/custom_meals.html">Custom Meals</a></li>
+                <li><a href="/customer-side/orders.html" class="active">My Orders</a></li>
+            </ul>
+        </div>
+        
+        <div class="profile-dropdown">
+            <div class="profile-icon">
+                <i class="fas fa-user" aria-hidden="true"></i>
+            </div>
+            <div class="dropdown-content">
+                <a href="/loginORsignup/login.html">Log Out</a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Order History Section -->
+<section class="order-history" id="order-history">
+    <h2 class="order-history-title">Your Order History</h2>
+    
+    <div class="new-order-btn">
+        <a href="/customer-side/meals.html" class="btn btn-primary">Place New Order</a>
+    </div>
+    
+    <div class="order-cards" id="order-cards">
+        <!-- Order cards will be populated here -->
+    </div>
+    
+    <div class="empty-state" id="empty-state" style="display: none;">
+        <div class="empty-icon">
+            <i class="fas fa-clipboard-list" aria-hidden="true"></i>
+        </div>
+        <h3 class="empty-title">No Orders Yet</h3>
+        <p class="empty-message">
+            You haven't placed any orders yet. Browse our meal sets or create a custom meal to get started.
+        </p>
+        <div>
+            <a href="/customer-side/meals.html" class="btn btn-primary">Browse Meal Sets</a>
+            <a href="/customer-side/custom_meals.html" class="btn btn-outline" style="margin-left: 10px;">Create Custom Meal</a>
+        </div>
+    </div>
+</section>
+
+<!-- Order Confirmation Section -->
+<section class="order-confirmation" id="order-confirmation" style="display: none;">
+    <div class="order-details">
+        <h2 class="order-title">Order Details</h2>
+        
+        <div class="order-info">
+            <div class="order-info-row">
+                <div class="order-info-label">Order Type:</div>
+                <div class="order-info-value" id="order-type">Fixed Meal Set</div>
+            </div>
+            
+            <div class="order-info-row">
+                <div class="order-info-label">Set Name:</div>
+                <div class="order-info-value" id="set-name">Premium Set 1</div>
+            </div>
+            
+            <div class="order-info-row">
+                <div class="order-info-label">Quantity:</div>
+                <div class="order-info-value" id="order-quantity">
+                    <span id="quantity-display">25</span> persons
+                    <div class="quantity-editor">
+                        <button class="quantity-btn" id="decrease-quantity" aria-label="Decrease quantity">-</button>
+                        <input type="number" id="quantity-input" class="quantity-input" value="25" min="10" max="500" aria-label="Quantity">
+                        <button class="quantity-btn" id="increase-quantity" aria-label="Increase quantity">+</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Catering Packages Section -->
+        <div class="catering-packages" id="catering-packages">
+            <h3 class="package-title">Catering Package Options</h3>
+            
+            <div class="package-cards">
+                <div class="package-card" data-package="basic" data-price-per-person="379">
+                    <div class="package-name">Basic Package</div>
+                    <div class="package-price">₱379 per person</div>
+                    <div class="package-description">Essential catering for small gatherings</div>
+                    <div class="package-inclusions">
+                        <div class="package-inclusions-title">Includes:</div>
+                        <div class="package-inclusion-item">AM Snack Package (₱90)</div>
+                        <div class="package-inclusion-item">Lunch Package (₱200)</div>
+                        <div class="package-inclusion-item">PM Snack Package (₱89)</div>
+                    </div>
+                </div>
+                
+                <div class="package-card" data-package="standard" data-price-per-person="450">
+                    <div class="package-name">Standard Package</div>
+                    <div class="package-price">₱450 per person</div>
+                    <div class="package-description">Balanced option for medium-sized events</div>
+                    <div class="package-inclusions">
+                        <div class="package-inclusions-title">Includes:</div>
+                        <div class="package-inclusion-item">AM Snack Package (₱100)</div>
+                        <div class="package-inclusion-item">Lunch Package (₱250)</div>
+                        <div class="package-inclusion-item">PM Snack Package (₱100)</div>
+                    </div>
+                </div>
+                
+                <div class="package-card selected" data-package="premium" data-price-per-person="635">
+                    <div class="package-name">Premium Package</div>
+                    <div class="package-price">₱635 per person</div>
+                    <div class="package-description">Deluxe catering for special occasions</div>
+                    <div class="package-inclusions">
+                        <div class="package-inclusions-title">Includes:</div>
+                        <div class="package-inclusion-item">AM Snack Package (₱150)</div>
+                        <div class="package-inclusion-item">Lunch Package (₱350)</div>
+                        <div class="package-inclusion-item">PM Snack Package (₱135)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="order-items">
+            <h3 class="order-items-title">Included Items</h3>
+            
+            <div class="order-item">
+                <div class="order-item-name">AM Snack Package</div>
+                <div class="order-item-price">₱150.00</div>
+            </div>
+            
+            <div class="order-item">
+                <div class="order-item-name">Lunch Package</div>
+                <div class="order-item-price">₱350.00</div>
+            </div>
+            
+            <div class="order-item">
+                <div class="order-item-name">PM Snack Package</div>
+                <div class="order-item-price">₱135.00</div>
+            </div>
+        </div>
+        
+        <div class="order-total">
+            <div class="order-total-row">
+                <div class="order-total-label">Price Per Person:</div>
+                <div class="order-total-value" id="price-per-person">₱635.00</div>
+            </div>
+            
+            <div class="order-total-row">
+                <div class="order-total-label">Subtotal:</div>
+                <div class="order-total-value" id="subtotal">₱15,875.00</div>
+            </div>
+            
+            <div class="order-total-row order-grand-total">
+                <div class="order-total-label">Total:</div>
+                <div class="order-total-value" id="total">₱15,875.00</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="customer-form">
+        <h2 class="form-title">Delivery Information</h2>
+        
+        <form id="delivery-form">
+            <input type="hidden" name="csrf_token" id="csrf-token" value="">
+            <input type="hidden" name="order_type" id="form-order-type" value="fixed">
+            <input type="hidden" name="set_id" id="form-set-id" value="">
+            <input type="hidden" name="quantity" id="form-quantity" value="25">
+            <input type="hidden" name="items_json" id="form-items-json" value="">
+            <input type="hidden" name="package_type" id="form-package-type" value="premium">
+            
+            <!-- Event Type Field -->
+            <div class="form-group">
+                <label for="event-type" class="form-label">Type of Event</label>
+                <select id="event-type" name="event_type" class="form-select" required aria-describedby="event-type-error">
+                    <option value="">Select event type</option>
+                    <option value="corporate">Corporate Meeting</option>
+                    <option value="conference">Conference</option>
+                    <option value="seminar">Seminar</option>
+                    <option value="workshop">Workshop</option>
+                    <option value="birthday">Birthday Party</option>
+                    <option value="wedding">Wedding</option>
+                    <option value="anniversary">Anniversary</option>
+                    <option value="graduation">Graduation</option>
+                    <option value="other">Other</option>
+                </select>
+                <div class="error-message" id="event-type-error">Please select an event type</div>
+            </div>
+            
+            <!-- Event Details -->
+            <div class="event-details">
+                <h3 class="event-details-title">Event Details</h3>
+                
+                <div class="form-group">
+                    <label for="event-date" class="form-label">Event Date</label>
+                    <input type="date" id="event-date" name="event_date" class="form-input" required min="" aria-describedby="event-date-error">
+                    <div class="error-message" id="event-date-error">Please select a valid event date (at least 1 day in advance)</div>
+                </div>
+                
+                <div class="event-time-inputs">
+                    <div class="form-group">
+                        <label for="event-start-time" class="form-label">Start Time</label>
+                        <input type="time" id="event-start-time" name="event_start_time" class="form-input" required aria-describedby="event-start-time-error">
+                        <div class="error-message" id="event-start-time-error">Please enter a start time</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="event-end-time" class="form-label">End Time</label>
+                        <input type="time" id="event-end-time" name="event_end_time" class="form-input" required aria-describedby="event-end-time-error">
+                        <div class="error-message" id="event-end-time-error">Please enter an end time</div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="special-requests" class="form-label">Special Requests</label>
+                    <textarea id="special-requests" name="special_requests" class="form-textarea" placeholder="Any special requests or dietary requirements"></textarea>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="delivery-date" class="form-label">Delivery Date</label>
+                <input type="date" id="delivery-date" name="delivery_date" class="form-input" required min="" aria-describedby="delivery-date-error">
+                <div class="error-message" id="delivery-date-error">Please select a valid delivery date (at least 1 day in advance)</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="delivery-time" class="form-label">Delivery Time</label>
+                <select id="delivery-time" name="delivery_time" class="form-select" required aria-describedby="delivery-time-error">
+                    <option value="">Select a time</option>
+                    <option value="8:00 AM">8:00 AM</option>
+                    <option value="9:00 AM">9:00 AM</option>
+                    <option value="10:00 AM">10:00 AM</option>
+                    <option value="11:00 AM">11:00 AM</option>
+                    <option value="12:00 PM">12:00 PM</option>
+                    <option value="1:00 PM">1:00 PM</option>
+                    <option value="2:00 PM">2:00 PM</option>
+                </select>
+                <div class="error-message" id="delivery-time-error">Please select a delivery time</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="delivery-address" class="form-label">Delivery Address</label>
+                <textarea id="delivery-address" name="delivery_address" class="form-textarea" placeholder="Enter complete delivery address" required aria-describedby="delivery-address-error"></textarea>
+                <div class="error-message" id="delivery-address-error">Please enter a delivery address</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="contact-person" class="form-label">Contact Person</label>
+                <input type="text" id="contact-person" name="contact_person" class="form-input" placeholder="Name of contact person" required aria-describedby="contact-person-error">
+                <div class="error-message" id="contact-person-error">Please enter a contact person</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="contact-number" class="form-label">Contact Number</label>
+                <input type="tel" id="contact-number" name="contact_number" class="form-input" placeholder="Phone number" required pattern="[0-9+\s]{10,15}" aria-describedby="contact-number-error">
+                <div class="error-message" id="contact-number-error">Please enter a valid contact number</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="payment-method" class="form-label">Payment Method</label>
+                <select id="payment-method" name="payment_method" class="form-select" required aria-describedby="payment-method-error">
+                    <option value="">Select payment method</option>
+                    <option value="cash">Cash on Delivery</option>
+                    <option value="bank">Bank Transfer</option>
+                    <option value="gcash">GCash</option>
+                    <option value="credit">Credit Card</option>
+                </select>
+                <div class="error-message" id="payment-method-error">Please select a payment method</div>
+            </div>
+            
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Place Order</button>
+            </div>
+        </form>
+    </div>
+</section>
+
+<!-- Order Success Section (Hidden by default) -->
+<section class="order-success" id="order-success">
+    <div class="success-icon">
+        <i class="fas fa-check-circle" aria-hidden="true"></i>
+    </div>
+    
+    <h2 class="success-title">Order Placed Successfully!</h2>
+    
+    <p class="success-message">
+        Thank you for your order. Your catering request has been submitted and is pending approval from our admin team. You will receive a confirmation email shortly.
+    </p>
+    
+    <div class="success-details">
+        <div class="success-detail-row">
+            <div class="success-detail-label">Order Number:</div>
+            <div class="success-detail-value" id="success-order-number">SS-2025-004</div>
+        </div>
+        
+        <div class="success-detail-row">
+            <div class="success-detail-label">Order Date:</div>
+            <div class="success-detail-value" id="success-order-date">May 10, 2025</div>
+        </div>
+        
+        <div class="success-detail-row">
+            <div class="success-detail-label">Event Type:</div>
+            <div class="success-detail-value" id="success-event-type">Corporate Meeting</div>
+        </div>
+        
+        <div class="success-detail-row">
+            <div class="success-detail-label">Event Date:</div>
+            <div class="success-detail-value" id="success-event-date">May 15, 2025</div>
+        </div>
+        
+        <div class="success-detail-row">
+            <div class="success-detail-label">Delivery Date:</div>
+            <div class="success-detail-value" id="success-delivery-date">May 15, 2025</div>
+        </div>
+        
+        <div class="success-detail-row">
+            <div class="success-detail-label">Total Amount:</div>
+            <div class="success-detail-value" id="success-total">₱15,875.00</div>
+        </div>
+    </div>
+    
+    <div class="success-actions">
+        <button id="view-orders-btn" class="btn btn-outline">View All Orders</button>
+        <a href="/customer-side/homepage.html" class="btn btn-primary">Back to Home</a>
+    </div>
+</section>
+
+<script>
+    // Sample order data (in a real app, this would come from a database)
+    const sampleOrders = [
+        {
+            id: 'SS-2025-001',
+            date: 'May 5, 2025',
+            type: 'Fixed Meal Set',
+            setName: 'Premium Set 2',
+            quantity: 30,
+            eventType: 'Corporate Meeting',
+            eventDate: 'May 10, 2025',
+            deliveryDate: 'May 10, 2025',
+            items: [
+                'AM Snack: Clubhouse Sandwich, Sweet Potato Fries, Juice/Soda',
+                'Lunch: Chicken Marsala, Breaded Tonkatsu, Stir-Fried Tofu, Rice, Mango Tapioca',
+                'PM Snack: Classic Carbonara, Garlic Bread, Juice/Soda'
+            ],
+            total: '₱20,955.00',
+            status: 'confirmed'
+        },
+        {
+            id: 'SS-2025-002',
+            date: 'May 7, 2025',
+            type: 'Custom Meal',
+            quantity: 25,
+            eventType: 'Birthday Party',
+            eventDate: 'May 15, 2025',
+            deliveryDate: 'May 15, 2025',
+            items: [
+                'AM Snack: Macaroni Salad, Pizza Roll, Juice/Soda',
+                'Main Course: Steak Ala Pobre, Buttered Vegetables, Rice',
+                'Dessert: Buko Pandan',
+                'PM Snack: Sotanghon Guisado, Cheese Puto, Juice/Soda'
+            ],
+            total: '₱15,125.00',
+            status: 'pending'
+        }
+    ];
+    
+    // Function to render order history
+    function renderOrderHistory() {
+        const orderCards = document.getElementById('order-cards');
+        const emptyState = document.getElementById('empty-state');
+        
+        // Get orders from localStorage or use sample orders
+        const orders = JSON.parse(localStorage.getItem('orders')) || [];
+        
+        // If there are no orders and we're not in development mode, show empty state
+        if (orders.length === 0 && !localStorage.getItem('devMode')) {
+            orderCards.innerHTML = '';
+            emptyState.style.display = 'block';
+            return;
+        }
+        
+        // Hide empty state
+        emptyState.style.display = 'none';
+        
+        // Use sample orders for development or the actual orders
+        const displayOrders = orders.length > 0 ? orders : sampleOrders;
+        
+        // Generate HTML for order cards
+        let orderCardsHTML = '';
+        
+        displayOrders.forEach(order => {
+            let itemsHTML = '';
+            order.items.forEach(item => {
+                itemsHTML += `<div class="order-card-item">${item}</div>`;
+            });
+            
+            orderCardsHTML += `
+                <div class="order-card" data-order-id="${order.id}">
+                    <div class="order-card-header">
+                        <div class="order-number">${order.id}</div>
+                        <div class="order-date">${order.date}</div>
+                    </div>
+                    
+                    <div class="order-card-body">
+                        <div class="order-card-info">
+                            <div class="order-card-info-row">
+                                <div class="order-card-label">Order Type:</div>
+                                <div class="order-card-value">${order.type}</div>
+                            </div>
+                            
+                            ${order.setName ? `
+                            <div class="order-card-info-row">
+                                <div class="order-card-label">Set Name:</div>
+                                <div class="order-card-value">${order.setName}</div>
+                            </div>
+                            ` : ''}
+                            
+                            <div class="order-card-info-row">
+                                <div class="order-card-label">Event Type:</div>
+                                <div class="order-card-value">${order.eventType}</div>
+                            </div>
+                            
+                            <div class="order-card-info-row">
+                                <div class="order-card-label">Event Date:</div>
+                                <div class="order-card-value">${order.eventDate}</div>
+                            </div>
+                            
+                            <div class="order-card-info-row">
+                                <div class="order-card-label">Quantity:</div>
+                                <div class="order-card-value">${order.quantity} persons</div>
+                            </div>
+                            
+                            <div class="order-card-info-row">
+                                <div class="order-card-label">Delivery Date:</div>
+                                <div class="order-card-value">${order.deliveryDate}</div>
+                            </div>
+                        </div>
+                        
+                        <div class="order-card-items">
+                            <div class="order-card-items-title">Included Items:</div>
+                            ${itemsHTML}
+                        </div>
+                    </div>
+                    
+                    <div class="order-card-footer">
+                        <div class="order-card-total">Total: ${order.total}</div>
+                        <div class="order-status status-${order.status}" aria-label="Order status: ${order.status}">${order.status.charAt(0).toUpperCase() + order.status.slice(1)}</div>
+                    </div>
+                </div>
+            `;
+        });
+        
+        orderCards.innerHTML = orderCardsHTML;
+    }
+    
+    // Parse URL parameters to populate order details
+    function getUrlParams() {
+        const params = new URLSearchParams(window.location.search);
+        return {
+            set: params.get('set'),
+            quantity: params.get('quantity'),
+            custom: params.get('custom') === 'true',
+            items: params.get('items') ? JSON.parse(decodeURIComponent(params.get('items'))) : null,
+            csrf_token: params.get('csrf_token')
+        };
+    }
+    
+    // Populate order details based on URL parameters
+    function populateOrderDetails() {
+        const params = getUrlParams();
+        
+        // Set CSRF token if provided
+        if (params.csrf_token) {
+            document.getElementById('csrf-token').value = params.csrf_token;
+        } else {
+            // Generate a new CSRF token if not provided
+            document.getElementById('csrf-token').value = generateCSRFToken();
+        }
+        
+        if (params.set) {
+            // Fixed meal set
+            document.getElementById('order-type').textContent = 'Fixed Meal Set';
+            document.getElementById('form-order-type').value = 'fixed';
+            document.getElementById('form-set-id').value = params.set;
+            
+            // Set name based on the set parameter
+            let setName = '';
+            let packageType = '';
+            
+            if (params.set.includes('premium')) {
+                setName = params.set === 'premium-1' ? 'Premium Set 1' : 'Premium Set 2';
+                packageType = 'premium';
+            } else if (params.set.includes('standard')) {
+                setName = params.set === 'standard-1' ? 'Standard Set 1' : 'Standard Set 2';
+                packageType = 'standard';
+            } else if (params.set.includes('basic')) {
+                setName = params.set === 'basic-1' ? 'Basic Set 1' : 'Basic Set 2';
+                packageType = 'basic';
+            }
+            
+            document.getElementById('set-name').textContent = setName;
+            
+            // Select the appropriate package card
+            selectPackage(packageType);
+            
+            // Quantity
+            const quantity = parseInt(params.quantity) || 25;
+            document.getElementById('quantity-display').textContent = quantity;
+            document.getElementById('quantity-input').value = quantity;
+            document.getElementById('form-quantity').value = quantity;
+            
+            // Show order confirmation section
+            document.getElementById('order-confirmation').style.display = 'grid';
+            document.getElementById('order-history').style.display = 'none';
+            
+            console.log("Showing fixed meal set order details:", { setName, packageType, quantity });
+            
+        } else if (params.custom && params.items) {
+            // Custom meal
+            document.getElementById('order-type').textContent = 'Custom Meal';
+            document.getElementById('set-name').textContent = 'Custom Selection';
+            document.getElementById('form-order-type').value = 'custom';
+            document.getElementById('form-items-json').value = JSON.stringify(params.items);
+            
+            // Hide package selection for custom meals
+            document.getElementById('catering-packages').style.display = 'none';
+            
+            // Quantity (default to 1 if not specified)
+            const quantity = parseInt(params.quantity) || 1;
+            document.getElementById('quantity-display').textContent = quantity;
+            document.getElementById('quantity-input').value = quantity;
+            document.getElementById('form-quantity').value = quantity;
+            
+            // Update custom order items
+            updateCustomOrderItems(params.items);
+            
+            // Show order confirmation section
+            document.getElementById('order-confirmation').style.display = 'grid';
+            document.getElementById('order-history').style.display = 'none';
+            
+            console.log("Showing custom meal order details:", { quantity, items: params.items });
+            
+        } else {
+            // No parameters, show order history
+            document.getElementById('order-confirmation').style.display = 'none';
+            document.getElementById('order-history').style.display = 'block';
+            renderOrderHistory();
+            
+            console.log("Showing order history");
+        }
+    }
+    
+    // Update order items and totals for custom meals
+    function updateCustomOrderItems(items) {
+        // Update order items based on selected items
+        const orderItemsContainer = document.querySelector('.order-items');
+        let itemsHtml = '<h3 class="order-items-title">Selected Items</h3>';
+        
+        // Calculate price per person
+        let pricePerPerson = 0;
+        
+        // AM Snacks
+        if (items.snacks && items.snacks.length > 0) {
+            items.snacks.forEach(item => {
+                itemsHtml += `
+                    <div class="order-item">
+                        <div class="order-item-name">${item.name} (AM Snack)</div>
+                        <div class="order-item-price">₱${item.price.toFixed(2)}</div>
+                    </div>
+                `;
+                pricePerPerson += item.price;
+            });
+        }
+        
+        // Main Courses
+        if (items.main && items.main.length > 0) {
+            items.main.forEach(item => {
+                itemsHtml += `
+                    <div class="order-item">
+                        <div class="order-item-name">${item.name} (Main Course)</div>
+                        <div class="order-item-price">₱${item.price.toFixed(2)}</div>
+                    </div>
+                `;
+                pricePerPerson += item.price;
+            });
+        }
+        
+        // Sides & Desserts
+        if (items.sides && items.sides.length > 0) {
+            items.sides.forEach(item => {
+                itemsHtml += `
+                    <div class="order-item">
+                        <div class="order-item-name">${item.name} (Side/Dessert)</div>
+                        <div class="order-item-price">₱${item.price.toFixed(2)}</div>
+                    </div>
+                `;
+                pricePerPerson += item.price;
+            });
+        }
+        
+        // PM Snacks
+        if (items['pm-snacks'] && items['pm-snacks'].length > 0) {
+            items['pm-snacks'].forEach(item => {
+                itemsHtml += `
+                    <div class="order-item">
+                        <div class="order-item-name">${item.name} (PM Snack)</div>
+                        <div class="order-item-price">₱${item.price.toFixed(2)}</div>
+                    </div>
+                `;
+                pricePerPerson += item.price;
+            });
+        }
+        
+        orderItemsContainer.innerHTML = itemsHtml;
+        
+        // Get quantity
+        const quantity = parseInt(document.getElementById('quantity-input').value) || 1;
+        
+        // Calculate totals
+        const subtotal = pricePerPerson * quantity;
+        const total = subtotal;
+        
+        // Update totals
+        updateOrderTotals(pricePerPerson, subtotal, total);
+    }
+    
+    // Update order totals
+    function updateOrderTotals(pricePerPerson, subtotal, total) {
+        document.getElementById('price-per-person').textContent = `₱${pricePerPerson.toFixed(2)}`;
+        document.getElementById('subtotal').textContent = `₱${subtotal.toFixed(2)}`;
+        document.getElementById('total').textContent = `₱${total.toFixed(2)}`;
+    }
+    
+    // Set minimum date for delivery date input
+    function setMinDeliveryDate() {
+        const today = new Date();
+        const tomorrow = new Date(today);
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        
+        const minDate = tomorrow.toISOString().split('T')[0];
+        document.getElementById('delivery-date').min = minDate;
+        document.getElementById('event-date').min = minDate;
+    }
+    
+    // Add a new order to the order history
+    function addOrderToHistory(orderData) {
+        // Get existing orders or initialize empty array
+        const orders = JSON.parse(localStorage.getItem('orders')) || [];
+        
+        // Add new order to the beginning of the array
+        orders.unshift(orderData);
+        
+        // Save to localStorage
+        localStorage.setItem('orders', JSON.stringify(orders));
+    }
+    
+    // Generate CSRF token
+    function generateCSRFToken() {
+        // In a real application, this would be generated server-side
+        // This is just a placeholder for demonstration purposes
+        return 'csrf_' + Math.random().toString(36).substring(2, 15);
+    }
+    
+    // Select package function
+    function selectPackage(packageType) {
+        // Remove selected class from all package cards
+        const packageCards = document.querySelectorAll('.package-card');
+        packageCards.forEach(card => {
+            card.classList.remove('selected');
+        });
+        
+        // Add selected class to the selected package card
+        const selectedCard = document.querySelector(`.package-card[data-package="${packageType}"]`);
+        if (selectedCard) {
+            selectedCard.classList.add('selected');
+            
+            // Update form hidden input
+            document.getElementById('form-package-type').value = packageType;
+            
+            // Get price per person from the selected package
+            const pricePerPerson = parseFloat(selectedCard.getAttribute('data-price-per-person'));
+            
+            // Update order items based on package type
+            updatePackageItems(packageType, pricePerPerson);
+            
+            // Get quantity
+            const quantity = parseInt(document.getElementById('quantity-input').value) || 25;
+            
+            // Calculate totals
+            const subtotal = pricePerPerson * quantity;
+            const total = subtotal;
+            
+            // Update totals
+            updateOrderTotals(pricePerPerson, subtotal, total);
+        }
+    }
+    
+    // Update package items
+    function updatePackageItems(packageType, pricePerPerson) {
+        const orderItemsContainer = document.querySelector('.order-items');
+        let itemsHtml = '<h3 class="order-items-title">Included Items</h3>';
+        
+        if (packageType === 'premium') {
+            itemsHtml += `
+                <div class="order-item">
+                    <div class="order-item-name">AM Snack Package</div>
+                    <div class="order-item-price">₱150.00</div>
+                </div>
+                <div class="order-item">
+                    <div class="order-item-name">Lunch Package</div>
+                    <div class="order-item-price">₱350.00</div>
+                </div>
+                <div class="order-item">
+                    <div class="order-item-name">PM Snack Package</div>
+                    <div class="order-item-price">₱135.00</div>
+                </div>
+            `;
+        } else if (packageType === 'standard') {
+            itemsHtml += `
+                <div class="order-item">
+                    <div class="order-item-name">AM Snack Package</div>
+                    <div class="order-item-price">₱100.00</div>
+                </div>
+                <div class="order-item">
+                    <div class="order-item-name">Lunch Package</div>
+                    <div class="order-item-price">₱250.00</div>
+                </div>
+                <div class="order-item">
+                    <div class="order-item-name">PM Snack Package</div>
+                    <div class="order-item-price">₱100.00</div>
+                </div>
+            `;
+        } else if (packageType === 'basic') {
+            itemsHtml += `
+                <div class="order-item">
+                    <div class="order-item-name">AM Snack Package</div>
+                    <div class="order-item-price">₱90.00</div>
+                </div>
+                <div class="order-item">
+                    <div class="order-item-name">Lunch Package</div>
+                    <div class="order-item-price">₱200.00</div>
+                </div>
+                <div class="order-item">
+                    <div class="order-item-name">PM Snack Package</div>
+                    <div class="order-item-price">₱89.00</div>
+                </div>
+            `;
+        }
+        
+        orderItemsContainer.innerHTML = itemsHtml;
+    }
+    
+    // Package card click event
+    document.querySelectorAll('.package-card').forEach(card => {
+        card.addEventListener('click', () => {
+            const packageType = card.getAttribute('data-package');
+            selectPackage(packageType);
+        });
+    });
+    
+    // Quantity editor events
+    document.getElementById('decrease-quantity').addEventListener('click', () => {
+        const quantityInput = document.getElementById('quantity-input');
+        const currentQuantity = parseInt(quantityInput.value) || 25;
+        if (currentQuantity > 10) {
+            const newQuantity = currentQuantity - 1;
+            quantityInput.value = newQuantity;
+            document.getElementById('quantity-display').textContent = newQuantity;
+            document.getElementById('form-quantity').value = newQuantity;
+            
+            // Update totals
+            updateTotalsFromQuantity(newQuantity);
+        }
+    });
+    
+    document.getElementById('increase-quantity').addEventListener('click', () => {
+        const quantityInput = document.getElementById('quantity-input');
+        const currentQuantity = parseInt(quantityInput.value) || 25;
+        if (currentQuantity < 500) {
+            const newQuantity = currentQuantity + 1;
+            quantityInput.value = newQuantity;
+            document.getElementById('quantity-display').textContent = newQuantity;
+            document.getElementById('form-quantity').value = newQuantity;
+            
+            // Update totals
+            updateTotalsFromQuantity(newQuantity);
+        }
+    });
+    
+    document.getElementById('quantity-input').addEventListener('change', () => {
+        const quantityInput = document.getElementById('quantity-input');
+        let newQuantity = parseInt(quantityInput.value) || 25;
+        
+        // Ensure quantity is within valid range
+        if (newQuantity < 10) newQuantity = 10;
+        if (newQuantity > 500) newQuantity = 500;
+        
+        quantityInput.value = newQuantity;
+        document.getElementById('quantity-display').textContent = newQuantity;
+        document.getElementById('form-quantity').value = newQuantity;
+        
+        // Update totals
+        updateTotalsFromQuantity(newQuantity);
+    });
+    
+    // Update totals based on quantity change
+    function updateTotalsFromQuantity(quantity) {
+        // Get price per person
+        const pricePerPerson = parseFloat(document.getElementById('price-per-person').textContent.replace('₱', '')) || 0;
+        
+        // Calculate new totals
+        const subtotal = pricePerPerson * quantity;
+        const total = subtotal;
+        
+        // Update totals
+        updateOrderTotals(pricePerPerson, subtotal, total);
+    }
+    
+    // Validate form
+    function validateForm() {
+        let isValid = true;
+        
+        // Validate event type
+        const eventTypeInput = document.getElementById('event-type');
+        const eventTypeError = document.getElementById('event-type-error');
+        
+        if (!eventTypeInput.value) {
+            eventTypeInput.classList.add('error');
+            eventTypeError.classList.add('visible');
+            isValid = false;
+        } else {
+            eventTypeInput.classList.remove('error');
+            eventTypeError.classList.remove('visible');
+        }
+        
+        // Validate event date
+        const eventDateInput = document.getElementById('event-date');
+        const eventDateError = document.getElementById('event-date-error');
+        
+        if (!eventDateInput.value) {
+            eventDateInput.classList.add('error');
+            eventDateError.classList.add('visible');
+            isValid = false;
+        } else {
+            const selectedDate = new Date(eventDateInput.value);
+            const today = new Date();
+            const tomorrow = new Date(today);
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            
+            if (selectedDate < tomorrow) {
+                eventDateInput.classList.add('error');
+                eventDateError.classList.add('visible');
+                isValid = false;
+            } else {
+                eventDateInput.classList.remove('error');
+                eventDateError.classList.remove('visible');
+            }
+        }
+        
+        // Validate event start time
+        const eventStartTimeInput = document.getElementById('event-start-time');
+        const eventStartTimeError = document.getElementById('event-start-time-error');
+        
+        if (!eventStartTimeInput.value) {
+            eventStartTimeInput.classList.add('error');
+            eventStartTimeError.classList.add('visible');
+            isValid = false;
+        } else {
+            eventStartTimeInput.classList.remove('error');
+            eventStartTimeError.classList.remove('visible');
+        }
+        
+        // Validate event end time
+        const eventEndTimeInput = document.getElementById('event-end-time');
+        const eventEndTimeError = document.getElementById('event-end-time-error');
+        
+        if (!eventEndTimeInput.value) {
+            eventEndTimeInput.classList.add('error');
+            eventEndTimeError.classList.add('visible');
+            isValid = false;
+        } else {
+            eventEndTimeInput.classList.remove('error');
+            eventEndTimeError.classList.remove('visible');
+        }
+        
+        // Validate delivery date
+        const deliveryDateInput = document.getElementById('delivery-date');
+        const deliveryDateError = document.getElementById('delivery-date-error');
+        
+        if (!deliveryDateInput.value) {
+            deliveryDateInput.classList.add('error');
+            deliveryDateError.classList.add('visible');
+            isValid = false;
+        } else {
+            const selectedDate = new Date(deliveryDateInput.value);
+            const today = new Date();
+            const tomorrow = new Date(today);
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            
+            if (selectedDate < tomorrow) {
+                deliveryDateInput.classList.add('error');
+                deliveryDateError.classList.add('visible');
+                isValid = false;
+            } else {
+                deliveryDateInput.classList.remove('error');
+                deliveryDateError.classList.remove('visible');
+            }
+        }
+        
+        // Validate delivery time
+        const deliveryTimeInput = document.getElementById('delivery-time');
+        const deliveryTimeError = document.getElementById('delivery-time-error');
+        
+        if (!deliveryTimeInput.value) {
+            deliveryTimeInput.classList.add('error');
+            deliveryTimeError.classList.add('visible');
+            isValid = false;
+        } else {
+            deliveryTimeInput.classList.remove('error');
+            deliveryTimeError.classList.remove('visible');
+        }
+        
+        // Validate delivery address
+        const deliveryAddressInput = document.getElementById('delivery-address');
+        const deliveryAddressError = document.getElementById('delivery-address-error');
+        
+        if (!deliveryAddressInput.value.trim()) {
+            deliveryAddressInput.classList.add('error');
+            deliveryAddressError.classList.add('visible');
+            isValid = false;
+        } else {
+            deliveryAddressInput.classList.remove('error');
+            deliveryAddressError.classList.remove('visible');
+        }
+        
+        // Validate contact person
+        const contactPersonInput = document.getElementById('contact-person');
+        const contactPersonError = document.getElementById('contact-person-error');
+        
+        if (!contactPersonInput.value.trim()) {
+            contactPersonInput.classList.add('error');
+            contactPersonError.classList.add('visible');
+            isValid = false;
+        } else {
+            contactPersonInput.classList.remove('error');
+            contactPersonError.classList.remove('visible');
+        }
+        
+        // Validate contact number
+        const contactNumberInput = document.getElementById('contact-number');
+        const contactNumberError = document.getElementById('contact-number-error');
+        
+        if (!contactNumberInput.value.trim() || !contactNumberInput.checkValidity()) {
+            contactNumberInput.classList.add('error');
+            contactNumberError.classList.add('visible');
+            isValid = false;
+        } else {
+            contactNumberInput.classList.remove('error');
+            contactNumberError.classList.remove('visible');
+        }
+        
+        // Validate payment method
+        const paymentMethodInput = document.getElementById('payment-method');
+        const paymentMethodError = document.getElementById('payment-method-error');
+        
+        if (!paymentMethodInput.value) {
+            paymentMethodInput.classList.add('error');
+            paymentMethodError.classList.add('visible');
+            isValid = false;
+        } else {
+            paymentMethodInput.classList.remove('error');
+            paymentMethodError.classList.remove('visible');
+        }
+        
+        return isValid;
+    }
+    
+    // Handle form submission
+    document.getElementById('delivery-form').addEventListener('submit', function(event) {
+        event.preventDefault();
+        
+        // Validate form
+        if (!validateForm()) {
+            return;
+        }
+        
+        // Hide order confirmation section
+        document.getElementById('order-confirmation').style.display = 'none';
+        
+        // Show success message
+        const orderSuccess = document.getElementById('order-success');
+        orderSuccess.style.display = 'block';
+        
+        // Get order details
+        const orderType = document.getElementById('order-type').textContent;
+        const setName = document.getElementById('set-name').textContent;
+        const quantity = document.getElementById('quantity-display').textContent;
+        
+        // Get form values
+        const today = new Date();
+        const orderDate = today.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+        const eventType = document.getElementById('event-type').options[document.getElementById('event-type').selectedIndex].text;
+        const eventDate = new Date(document.getElementById('event-date').value).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+        const deliveryDate = new Date(document.getElementById('delivery-date').value).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+        const total = document.querySelector('.order-grand-total .order-total-value').textContent;
+        
+        // Generate order number
+        const orderNumber = `SS-${today.getFullYear()}-${String(Math.floor(Math.random() * 1000)).padStart(3, '0')}`;
+        
+        // Update success message details
+        document.getElementById('success-order-number').textContent = orderNumber;
+        document.getElementById('success-order-date').textContent = orderDate;
+        document.getElementById('success-event-type').textContent = eventType;
+        document.getElementById('success-event-date').textContent = eventDate;
+        document.getElementById('success-delivery-date').textContent = deliveryDate;
+        document.getElementById('success-total').textContent = total;
+        
+        // Get items for order history
+        const items = [];
+        
+        // Get all order items
+        const orderItems = document.querySelectorAll('.order-item');
+        
+        if (orderType === 'Fixed Meal Set') {
+            // For fixed meal sets, use predefined items based on set name
+            if (setName.includes('Premium')) {
+                items.push('AM Snack: Macaroni Salad, Pizza Roll, Juice/Soda');
+                items.push('Lunch: Fish Florentine, Steak Ala Pobre, Buttered Vegetables, Rice, Tropical Fruit Salad');
+                items.push('PM Snack: Tuna Sandwich, Earth Salad, Juice/Soda');
+            } else if (setName.includes('Standard')) {
+                items.push('AM Snack: Pansit Guisado, Turon, Juice');
+                items.push('Lunch: Pork Salpicao, Buttered Vegetables, Rice, Tropical Fruit Salad');
+                items.push('PM Snack: Tuna Sandwich, Camote Chips, Juice');
+            } else if (setName.includes('Basic')) {
+                items.push('AM Snack: Macaroni Salad, Pizza Roll, Juice/Soda');
+                items.push('Lunch: Fish Florentine, Buttered Vegetables, Rice, Tropical Fruit with Almond Jelly');
+                items.push('PM Snack: Tuna Sandwich, Banana Fritters, Juice/Soda');
+            }
+        } else {
+            // For custom meals, use the selected items
+            orderItems.forEach(item => {
+                const name = item.querySelector('.order-item-name').textContent;
+                items.push(name);
+            });
+        }
+        
+        // Create order object
+        const order = {
+            id: orderNumber,
+            date: orderDate,
+            type: orderType,
+            setName: orderType === 'Fixed Meal Set' ? setName : null,
+            eventType: eventType,
+            eventDate: eventDate,
+            quantity: parseInt(quantity),
+            deliveryDate: deliveryDate,
+            items: items,
+            total: total,
+            status: 'pending'
+        };
+        
+        // Add order to history
+        addOrderToHistory(order);
+        
+        // Scroll to top
+        window.scrollTo(0, 0);
+    });
+    
+    // View orders button click event
+    document.getElementById('view-orders-btn').addEventListener('click', function() {
+        // Hide success message
+        document.getElementById('order-success').style.display = 'none';
+        
+        // Show order history
+        document.getElementById('order-history').style.display = 'block';
+        
+        // Render order history
+        renderOrderHistory();
+    });
+    
+    // Initialize page
+    document.addEventListener('DOMContentLoaded', function() {
+        // Set minimum delivery date
+        setMinDeliveryDate();
+        
+        // Populate order details or show order history
+        populateOrderDetails();
+        
+        // Debug log
+        console.log("Page initialized. URL parameters:", getUrlParams());
+    });
+</script>
+</body>
+</html>

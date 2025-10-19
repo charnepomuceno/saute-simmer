@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saute and Simmer - Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #d32f2f;
+            --primary-light: #ff6659;
+            --primary-dark: #9a0007;
+            --secondary-color: #ffebee;
+            --accent-color: #8d6e63;
+            --text-color: #333333;
+            --light-text: #ffffff;
+            --shadow-color: rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-color);
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            display: flex;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px var(--shadow-color);
+            backdrop-filter: blur(10px);
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+        
+        .left-panel {
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+            color: var(--light-text);
+            position: relative;
+            transform: translateZ(30px);
+            transition: transform 0.3s ease;
+        }
+        
+        .left-panel:hover {
+            transform: translateZ(40px);
+        }
+        
+        .logo {
+            width: 200px;
+            margin-bottom: 30px;
+            filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.2));
+            transform: translateZ(20px);
+        }
+        
+        .tagline {
+            font-size: 1.5rem;
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+        
+        .features {
+            margin-top: 30px;
+        }
+        
+        .feature {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .feature-icon {
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .right-panel {
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .form-title {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        
+        .toggle-container {
+            display: flex;
+            background-color: #f5f5f5;
+            border-radius: 50px;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .toggle-option {
+            flex: 1;
+            padding: 12px 20px;
+            text-align: center;
+            cursor: pointer;
+            position: relative;
+            z-index: 1;
+            transition: color 0.3s ease;
+        }
+        
+        .toggle-option.active {
+            color: var(--light-text);
+        }
+        
+        .toggle-slider {
+            position: absolute;
+            height: 100%;
+            width: 50%;
+            background: linear-gradient(to right, var(--primary-color), var(--primary-dark));
+            border-radius: 50px;
+            transition: transform 0.3s ease;
+        }
+        
+        .toggle-slider.customer {
+            transform: translateX(0);
+        }
+        
+        .toggle-slider.admin {
+            transform: translateX(100%);
+        }
+        
+        .admin-badge {
+            display: inline-block;
+            background-color: var(--primary-dark);
+            color: var(--light-text);
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .form-input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(211, 47, 47, 0.2);
+            outline: none;
+        }
+        
+        .remember-forgot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .remember {
+            display: flex;
+            align-items: center;
+        }
+        
+        .remember input {
+            margin-right: 8px;
+        }
+        
+        .forgot-password {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+        
+        .forgot-password:hover {
+            color: var(--primary-dark);
+            text-decoration: underline;
+        }
+        
+                .signup-link {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .signup-link a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        
+        .signup-link a:hover {
+            color: var(--primary-dark);
+            text-decoration: underline;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(to right, var(--primary-color), var(--primary-dark));
+            color: var(--light-text);
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(211, 47, 47, 0.3);
+        }
+        
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+        
+        .form-container {
+            opacity: 0;
+            display: none;
+            transition: opacity 0.3s ease;
+        }
+        
+        .form-container.active {
+            opacity: 1;
+            display: block;
+        }
+        
+        .features-container {
+            display: none;
+            transition: opacity 0.3s ease;
+        }
+        
+        .features-container.active {
+            display: block;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                max-width: 90%;
+            }
+            
+            .left-panel {
+                padding: 30px 20px;
+            }
+            
+            .right-panel {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="left-panel">
+            <img src="/images/logo.png" alt="Saute and Simmer Logo" class="logo">
+            
+            <!-- Customer Features -->
+            <div class="features-container active" id="customer-features">
+                <h2 class="tagline">Filipino Catering at Your Service</h2>
+                <div class="features">
+                    <div class="feature">
+                        <span class="feature-icon">✓</span>
+                        <span>Browse Fixed Meal Sets</span>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">✓</span>
+                        <span>Create Custom Meals</span>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">✓</span>
+                        <span>Track Your Orders</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Admin Features -->
+            <div class="features-container" id="admin-features">
+                <h2 class="tagline">Admin Management System</h2>
+                <div class="features">
+                    <div class="feature">
+                        <span class="feature-icon"><i class="fas fa-box"></i></span>
+                        <span>Manage Inventory</span>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon"><i class="fas fa-utensils"></i></span>
+                        <span>Create Meal Sets</span>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon"><i class="fas fa-concierge-bell"></i></span>
+                        <span>Manage Catering Services</span>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon"><i class="fas fa-clipboard-list"></i></span>
+                        <span>Process Orders</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="right-panel">
+            <h1 class="form-title" id="form-title">Hi Customer!</h1>
+            
+            <div class="toggle-container">
+                <div class="toggle-option active" id="customer-toggle">Customer</div>
+                <div class="toggle-option" id="admin-toggle">Admin</div>
+                <div class="toggle-slider customer"></div>
+            </div>
+            
+            <!-- Customer Login Form -->
+            <div class="form-container active" id="customer-form">
+                <form action="/customer-side/homepage.html">
+                    <div class="form-group">
+                        <label for="customer-email" class="form-label">Email Address</label>
+                        <input type="email" id="customer-email" class="form-input" placeholder="Enter your email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="customer-password" class="form-label">Password</label>
+                        <input type="password" id="customer-password" class="form-input" placeholder="Enter your password" required>
+                    </div>
+                    
+                    <div class="remember-forgot">
+                        <div class="remember">
+                            <input type="checkbox" id="customer-remember">
+                            <label for="customer-remember">Remember me</label>
+                        </div>
+                        <a href="#" class="forgot-password">Forgot password?</a>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">Sign In</button>
+                </form>
+                
+                <div class="signup-link">
+                    Don't have an account? <a href="/loginORsignup/signup.html">Create Account</a>
+                </div>
+            </div>
+            
+            <!-- Admin Login Form -->
+            <div class="form-container" id="admin-form">
+                <form action="/admin-side/item_mngmnt.html">
+                    <div class="form-group">
+                        <label for="admin-email" class="form-label">Admin Email</label>
+                        <input type="email" id="admin-email" class="form-input" placeholder="Enter admin email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="admin-password" class="form-label">Password</label>
+                        <input type="password" id="admin-password" class="form-input" placeholder="Enter admin password" required>
+                    </div>
+                    
+                    <div class="remember-forgot">
+                        <div class="remember">
+                            <input type="checkbox" id="admin-remember">
+                            <label for="admin-remember">Remember me</label>
+                        </div>
+                        <a href="#" class="forgot-password">Forgot password?</a>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">Admin Sign In</button>
+                </form>
+                
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const customerToggle = document.getElementById('customer-toggle');
+        const adminToggle = document.getElementById('admin-toggle');
+        const toggleSlider = document.querySelector('.toggle-slider');
+        const customerForm = document.getElementById('customer-form');
+        const adminForm = document.getElementById('admin-form');
+        const customerFeatures = document.getElementById('customer-features');
+        const adminFeatures = document.getElementById('admin-features');
+        const formTitle = document.getElementById('form-title');
+        
+        customerToggle.addEventListener('click', () => {
+            // Update toggle state
+            customerToggle.classList.add('active');
+            adminToggle.classList.remove('active');
+            toggleSlider.classList.add('customer');
+            toggleSlider.classList.remove('admin');
+            
+            // Update forms
+            customerForm.classList.add('active');
+            adminForm.classList.remove('active');
+            
+            // Update features
+            customerFeatures.classList.add('active');
+            adminFeatures.classList.remove('active');
+            
+            // Update title
+            formTitle.textContent = 'Hi Customer! ';
+            adminBadge.classList.remove('active');
+        });
+        
+        adminToggle.addEventListener('click', () => {
+            // Update toggle state
+            adminToggle.classList.add('active');
+            customerToggle.classList.remove('active');
+            toggleSlider.classList.add('admin');
+            toggleSlider.classList.remove('customer');
+            
+            // Update forms
+            adminForm.classList.add('active');
+            customerForm.classList.remove('active');
+            
+            // Update features
+            adminFeatures.classList.add('active');
+            customerFeatures.classList.remove('active');
+            
+            // Update title
+            formTitle.textContent = 'Admin Login';
+            adminBadge.classList.add('active');
+        });
+    </script>
+</body>
+</html>

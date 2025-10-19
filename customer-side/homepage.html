@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saute and Simmer - Home</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #d32f2f;
+            --primary-light: #ff6659;
+            --primary-dark: #9a0007;
+            --secondary-color: #ffebee;
+            --accent-color: #8d6e63;
+            --text-color: #333333;
+            --light-text: #ffffff;
+            --shadow-color: rgba(0, 0, 0, 0.1);
+            --background-color: #f9f9f9;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+            min-height: 100vh;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--light-text);
+            box-shadow: 0 2px 10px var(--shadow-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        /* Updated navigation styles */
+        .nav-container {
+            display: flex;
+            align-items: center;
+            flex-grow: 1;
+        }
+        
+        .logo {
+            height: 50px;
+            margin-right: 40px;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            margin-left: 0;
+        }
+        
+        .nav-links li {
+            margin-right: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        /* Profile dropdown styles */
+        .profile-dropdown {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .profile-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            color: var(--light-text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        .profile-icon:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            background-color: var(--light-text);
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 1;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .dropdown-content a {
+            color: var(--text-color);
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            transition: background-color 0.3s ease;
+        }
+        
+        .dropdown-content a:hover {
+            background-color: #f1f1f1;
+            color: var(--primary-color);
+        }
+        
+        .profile-dropdown:hover .dropdown-content {
+            display: block;
+        }
+        
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 500px;
+            overflow: hidden;
+        }
+        
+        .slideshow {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+        
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .slide.active {
+            opacity: 1;
+        }
+        
+        .slide-1 {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('/images/home.jpg');
+        }
+        
+        .slide-2 {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('/images/home.jpg');
+        }
+        
+        .slide-3 {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('/images/home.jpg');
+        }
+        
+        .slide-content {
+            text-align: center;
+            color: var(--light-text);
+            max-width: 800px;
+            padding: 0 20px;
+            transform: translateY(30px);
+            opacity: 0;
+            transition: all 1s ease 0.5s;
+        }
+        
+        .slide.active .slide-content {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .slide-content h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .slide-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+        
+        .slide-arrows {
+            position: absolute;
+            width: 100%;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            justify-content: space-between;
+            padding: 0 30px;
+            z-index: 10;
+        }
+        
+        .arrow {
+            width: 50px;
+            height: 50px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .arrow:hover {
+            background-color: rgba(255, 255, 255, 0.4);
+        }
+        
+        .arrow i {
+            color: var(--light-text);
+            font-size: 1.5rem;
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 80px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 50%;
+            height: 3px;
+            background-color: var(--primary-color);
+            bottom: -10px;
+            left: 25%;
+        }
+        
+        .section-title p {
+            color: var(--accent-color);
+            font-size: 1.1rem;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background-color: var(--light-text);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px var(--shadow-color);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px) rotateX(5deg);
+            box-shadow: 0 15px 30px var(--shadow-color);
+        }
+        
+        .feature-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .feature-img-1 {
+            background-image: url('/images/slide1.jpg');
+        }
+        
+        .feature-img-2 {
+            background-image: url('/images/slide2.jpg');
+        }
+        
+        .feature-img-3 {
+            background-image: url('/images/slide3.jpg');
+        }
+        
+        .feature-content {
+            padding: 25px;
+        }
+        
+        .feature-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+        
+        .feature-content p {
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        /* Popular Sets Section */
+        .popular-sets {
+            padding: 80px 5%;
+            background-color: var(--secondary-color);
+            position: relative;
+        }
+        
+        .popular-sets-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .sets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        /* Updated set card styles to match the image */
+        .set-card {
+            background-color: var(--light-text);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px var(--shadow-color);
+            display: flex;
+            flex-direction: column;
+            padding: 25px;
+        }
+        
+        .meal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .meal-title {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            font-weight: 600;
+            margin: 0;
+        }
+        
+        .meal-price {
+            background-color: var(--primary-color);
+            color: var(--light-text);
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+        
+        .includes-text {
+            font-weight: 600;
+            color: var(--accent-color);
+            margin-bottom: 15px;
+        }
+        
+        .meal-items {
+            list-style: none;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+        
+        .meal-items li {
+            margin-bottom: 8px;
+            position: relative;
+            padding-left: 25px;
+            font-size: 0.95rem;
+        }
+        
+        .meal-items li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+        }
+        
+        .view-details-btn {
+            background-color: var(--primary-color);
+            color: var(--light-text);
+            text-align: center;
+            padding: 12px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background-color 0.3s ease;
+            margin-top: auto;
+            width: 100%;
+        }
+        
+        .view-details-btn:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        /* CTA Section */
+        .cta {
+            padding: 80px 5%;
+            background-color: var(--secondary-color);
+            color: var(--light-text);
+            text-align: center;
+        }
+        
+        .cta-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        
+        .cta p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            color: #333;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            color: #333;
+        }
+        
+        .btn {
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: var(--light-text);
+            border: none;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(211, 47, 47, 0.3);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary-color);
+            color: var(--light-text);
+        }
+        
+        .btn-light {
+            background-color: var(--light-text);
+            color: var(--primary-color);
+            border: none;
+        }
+        
+        .btn-light:hover {
+            background-color: var(--secondary-color);
+            color: var(--primary-dark);
+        }
+        
+        .btn-outline-light {
+            background-color: transparent;
+            color: #333;
+            border: 2px solid var(--light-text);
+        }
+        
+        .btn-outline-light:hover {
+            background-color: var(--light-text);
+            color: var(--primary-color);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #333;
+            color: var(--light-text);
+            padding: 60px 5% 30px;
+        }
+        
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        
+        .footer-logo {
+            height: 60px;
+            margin-bottom: 20px;
+            filter: brightness(0) invert(1);
+        }
+        
+        .footer-about p {
+            margin-bottom: 20px;
+            line-height: 1.6;
+            opacity: 0.8;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .social-link:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-5px);
+        }
+        
+        .social-link i {
+            color: var(--light-text);
+            font-size: 1.2rem;
+        }
+        
+        .footer-title {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-title::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 2px;
+            background-color: var(--primary-color);
+            bottom: 0;
+            left: 0;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: var(--light-text);
+            opacity: 0.8;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            opacity: 1;
+            color: var(--primary-light);
+            padding-left: 5px;
+        }
+        
+        .contact-info {
+            list-style: none;
+        }
+        
+        .contact-info li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .contact-info i {
+            margin-right: 10px;
+            color: var(--primary-light);
+        }
+        
+        .footer-bottom {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .testimonial-card {
+                flex: 0 0 calc(50% - 15px);
+            }
+            
+            .slide-content h1 {
+                font-size: 2.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                padding: 15px 20px;
+            }
+            
+            .nav-container {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background-color: var(--light-text);
+                flex-direction: column;
+                align-items: center;
+                padding: 40px 0;
+                transition: left 0.3s ease;
+                box-shadow: 0 5px 10px var(--shadow-color);
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .nav-links li {
+                margin: 15px 0;
+            }
+            
+            .slide-content h1 {
+                font-size: 2rem;
+            }
+            
+            .slide-content p {
+                font-size: 1rem;
+            }
+            
+            .testimonial-card {
+                flex: 0 0 calc(100% - 30px);
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .logo {
+                height: 40px;
+            }
+            
+            .slide-content h1 {
+                font-size: 1.8rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .arrow {
+                width: 40px;
+                height: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="nav-container">
+                <img src="/images/redlogo.png" alt="Saute and Simmer Logo" class="logo">
+                
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="/customer-side/homepage.html" class="active">Home</a></li>
+                    <li><a href="/customer-side/meals.html">Meal Sets</a></li>
+                    <li><a href="/customer-side/custom_meals.html">Custom Meals</a></li>
+                    <li><a href="/customer-side/orders.html">My Orders</a></li>
+                </ul>
+            </div>
+            
+            <div class="profile-dropdown">
+                <div class="profile-icon">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="dropdown-content">
+                    <a href="/loginORsignup/login.html">Log Out</a>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Hero Section with Slideshow -->
+    <section class="hero">
+        <div class="slideshow">
+            <div class="slide slide-1 active">
+                <div class="slide-content">
+                    <h1>Authentic Filipino Catering</h1>
+                    <p>Experience the rich flavors of Filipino cuisine with our premium catering services. Perfect for corporate events, celebrations, and gatherings.</p>
+                </div>
+            </div>
+            
+            <div class="slide slide-2">
+                <div class="slide-content">
+                    <h1>Create Your Perfect Menu</h1>
+                    <p>Customize your catering experience with our flexible meal options. Mix and match dishes to create the perfect menu for your event.</p>
+                </div>
+            </div>
+            
+            <div class="slide slide-3">
+                <div class="slide-content">
+                    <h1>Hassle-Free Catering</h1>
+                    <p>We handle everything from preparation to delivery. Focus on your event while we take care of the food.</p>
+                </div>
+            </div>
+            
+            <div class="slide-arrows">
+                <div class="arrow prev-arrow">
+                    <i class="fas fa-chevron-left"></i>
+                </div>
+                <div class="arrow next-arrow">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Features Section -->
+    <section class="features">
+        <div class="section-title">
+            <h2>Our Services</h2>
+        </div>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-img feature-img-1"></div>
+                <div class="feature-content">
+                    <h3>Fixed Meal Sets</h3>
+                    <p>Choose from our carefully curated meal sets designed to satisfy different tastes and budgets. Each set includes a balanced selection of Filipino dishes.</p>
+                    <a href="/customer-side/meals.html" class="btn btn-outline">Browse Meal Sets</a>
+                </div>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-img feature-img-2"></div>
+                <div class="feature-content">
+                    <h3>Custom Meals</h3>
+                    <p>Create your own perfect menu by selecting individual items from our extensive catalog. Mix and match to create the perfect combination for your event.</p>
+                    <a href="/customer-side/custom_meals.html" class="btn btn-outline">Create Custom Meal</a>
+                </div>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-img feature-img-3"></div>
+                <div class="feature-content">
+                    <h3>Order Tracking</h3>
+                    <p>Keep track of your orders from confirmation to delivery. Get real-time updates on your order status and delivery information.</p>
+                    <a href="/customer-side/orders.html" class="btn btn-outline">Track Orders</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Popular Sets Section -->
+    <section class="popular-sets">
+        <div class="popular-sets-container">
+            <div class="section-title">
+                <h2>Popular Meal Sets</h2>
+            </div>
+            
+            <div class="sets-grid">
+                <!-- Premium Meal Set Card -->
+                <div class="set-card">
+                    <div class="meal-header">
+                        <h3 class="meal-title">Premium Meal Set</h3>
+                        <div class="meal-price">₱635</div>
+                    </div>
+                    
+                    <div class="includes-text">Includes:</div>
+                    
+                    <ul class="meal-items">
+                        <li>AM Snack with Juice/Soda</li>
+                        <li>Complete Lunch with 2 Main Courses</li>
+                        <li>PM Snack with Juice/Soda</li>
+                        <li>Side Dish</li>
+                        <li>Dessert</li>
+                        <li>Free-flowing Coffee</li>
+                        <li>Complimentary Pica-pica</li>
+                    </ul>
+                    
+                    <a href="/customer-side/meals.html" class="view-details-btn">View Details</a>
+                </div>
+                
+                <!-- Standard Meal Set Card -->
+                <div class="set-card">
+                    <div class="meal-header">
+                        <h3 class="meal-title">Standard Meal Set</h3>
+                        <div class="meal-price">₱450</div>
+                    </div>
+                    
+                    <div class="includes-text">Includes:</div>
+                    
+                    <ul class="meal-items">
+                        <li>AM Snack with Juice/Soda</li>
+                        <li>Lunch with Main Course</li>
+                        <li>PM Snack with Juice/Soda</li>
+                        <li>Side Dish</li>
+                        <li>Dessert</li>
+                    </ul>
+                    
+                    <a href="/customer-side/meals.html" class="view-details-btn">View Details</a>
+                </div>
+                
+                <!-- Basic Meal Set Card -->
+                <div class="set-card">
+                    <div class="meal-header">
+                        <h3 class="meal-title">Basic Meal Set</h3>
+                        <div class="meal-price">₱379</div>
+                    </div>
+                    
+                    <div class="includes-text">Includes:</div>
+                    
+                    <ul class="meal-items">
+                        <li>AM Snack with Juice/Soda</li>
+                        <li>Simple Lunch with Rice</li>
+                        <li>PM Snack with Juice/Soda</li>
+                        <li>Side Dish</li>
+                        <li>Dessert</li>
+                    </ul>
+                    
+                    <a href="/customer-side/meals.html" class="view-details-btn">View Details</a>
+                </div>
+            </div>
+        </div>
+    </section>
+  
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="cta-container">
+            <h2>Ready to Order?</h2>
+            <p>Choose from our fixed meal sets or create your own custom meal for your next event.</p>
+            <div class="cta-buttons">
+                <a href="/customer-side/meals.html" class="btn btn-outline-light">Browse Meal Sets</a>
+                <a href="/customer-side/custom_meals.html" class="btn btn-outline-light">Create Custom Meal</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-about">
+                <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/logo-LhE8gbCDmUFLG5WB8JwSYIEZqoUUs1.png" alt="Saute and Simmer Logo" class="footer-logo">
+                <p>Saute and Simmer is a premium Filipino catering service dedicated to bringing authentic flavors to your events. We offer a variety of meal sets and custom options to suit your needs.</p>
+                <div class="social-links">
+                    <a href="https://www.facebook.com/sauteandsimmercatering" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links-container">
+                <h3 class="footer-title">Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="/customer-side/homepage.html">Home</a></li>
+                    <li><a href="/customer-side/meals.html">Meal Sets</a></li>
+                    <li><a href="/customer-side/custom_meals.html">Custom Meals</a></li>
+                    <li><a href="/customer-side/orders.html">My Orders</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links-container">
+                <h3 class="footer-title">Services</h3>
+                <ul class="footer-links">
+                    <li><a>Corporate Catering</a></li>
+                    <li><a>Wedding Catering</a></li>
+                    <li><a>Birthday Parties</a></li>
+                    <li><a>Family Gatherings</a></li>
+                    <li><a>Special Events</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-contact">
+                <h3 class="footer-title">Contact Us</h3>
+                <ul class="contact-info">
+                    <li>
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Buenavista, San Fernando, Camarines Sur, Bicol 4415 San Fernando, Philippines</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-phone-alt"></i>
+                        <span>+63 917 500 6429</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-envelope"></i>
+                        <span>ssquaredcateringservices@gmail.com</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2025 Saute and Simmer. All rights reserved.</p>
+        </div>
+    </footer>
+
+
+    <script>
+        // Slideshow functionality
+        const slides = document.querySelectorAll('.slide');
+        const prevArrow = document.querySelector('.prev-arrow');
+        const nextArrow = document.querySelector('.next-arrow');
+        let currentSlide = 0;
+        
+        function showSlide(n) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            currentSlide = (n + slides.length) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }
+        
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+        
+        function prevSlide() {
+            showSlide(currentSlide - 1);
+        }
+        
+        prevArrow.addEventListener('click', prevSlide);
+        nextArrow.addEventListener('click', nextSlide);
+        
+        // Auto slide
+        setInterval(nextSlide, 5000);
+        
+    </script>
+
+</body>
+</html>

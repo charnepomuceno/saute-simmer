@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saute and Simmer - Location Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #d32f2f;
+            --primary-light: #ff6659;
+            --primary-dark: #9a0007;
+            --secondary-color: #ffebee;
+            --accent-color: #8d6e63;
+            --text-color: #333333;
+            --light-text: #ffffff;
+            --shadow-color: rgba(0, 0, 0, 0.1);
+            --background-color: #f9f9f9;
+            --success-color: #4caf50;
+            --warning-color: #ff9800;
+            --danger-color: #f44336;
+            --info-color: #2196f3;
+            --sidebar-width: 250px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+        }
+        
+        /* Sidebar Styles */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--light-text);
+            box-shadow: 2px 0 10px var(--shadow-color);
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .sidebar-header {
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .sidebar-logo {
+            height: 40px;
+        }
+        
+        .sidebar-nav {
+            flex: 1;
+            padding: 20px 0;
+            overflow-y: auto;
+        }
+        
+        .nav-section {
+            margin-bottom: 20px;
+        }
+        
+        .nav-section-title {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: #999;
+            padding: 10px 20px;
+            letter-spacing: 1px;
+        }
+        
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            color: var(--text-color);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-item:hover {
+            background-color: rgba(211, 47, 47, 0.05);
+            color: var(--primary-color);
+        }
+        
+        .nav-item.active {
+            background-color: rgba(211, 47, 47, 0.1);
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+        
+        .nav-item.active::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 4px;
+            background-color: var(--primary-color);
+        }
+        
+        .nav-icon {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        .sidebar-footer {
+            padding: 15px 20px;
+            border-top: 1px solid #eee;
+            display: flex;
+            align-items: center;
+        }
+        
+        .admin-info {
+            display: flex;
+            align-items: center;
+            flex: 1;
+        }
+        
+        .admin-avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            color: var(--light-text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            font-weight: 600;
+        }
+        
+        .admin-name {
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        .admin-role {
+            font-size: 0.75rem;
+            color: #999;
+        }
+        
+        .logout-btn {
+            background: none;
+            border: none;
+            color: #999;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        
+        .logout-btn:hover {
+            color: var(--primary-color);
+        }
+        
+        /* Main Content Styles */
+        .main-content {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            padding: 20px;
+            overflow-y: auto;
+        }
+        
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .page-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        
+        .header-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        /* Location Management */
+        .content-card {
+            background-color: var(--light-text);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px var(--shadow-color);
+            margin-bottom: 30px;
+        }
+        
+        .card-header {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        
+        .card-body {
+            padding: 20px;
+        }
+        
+        .search-filter {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .search-input {
+            flex: 1;
+            position: relative;
+        }
+        
+        .search-input input {
+            width: 100%;
+            padding: 10px 15px 10px 40px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .search-input input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(211, 47, 47, 0.1);
+            outline: none;
+        }
+        
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+        }
+        
+        .locations-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .locations-table th,
+        .locations-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .locations-table th {
+            font-weight: 600;
+            color: #666;
+            background-color: #f9f9f9;
+        }
+        
+        .locations-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .locations-table tr:hover {
+            background-color: #f9f9f9;
+        }
+        
+        .location-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 50px 0;
+        }
+        
+        .modal-content {
+            background-color: var(--light-text);
+            max-width: 600px;
+            margin: 0 auto;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            animation: modalFadeIn 0.3s ease;
+        }
+        
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .modal-header {
+            padding: 20px;
+            background-color: var(--primary-color);
+            color: var(--light-text);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            color: var(--light-text);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .modal-close:hover {
+            transform: rotate(90deg);
+        }
+        
+        .modal-body {
+            padding: 20px;
+        }
+        
+        .location-details {
+            margin-top: 20px;
+        }
+        
+        .location-detail-row {
+            display: flex;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+        }
+        
+        .location-detail-row:last-child {
+            border-bottom: none;
+        }
+        
+        .location-detail-label {
+            width: 150px;
+            font-weight: 500;
+        }
+        
+        .location-detail-value {
+            flex: 1;
+        }
+        
+        .modal-footer {
+            padding: 15px 20px;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        
+        /* Button Styles */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .btn-icon {
+            margin-right: 8px;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: var(--light-text);
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 10px rgba(211, 47, 47, 0.2);
+        }
+        
+        .btn-secondary {
+            background-color: #f5f5f5;
+            color: #666;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #eee;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .btn-info {
+            background-color: var(--info-color);
+            color: var(--light-text);
+        }
+        
+        .btn-info:hover {
+            background-color: #1976d2;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 10px rgba(33, 150, 243, 0.2);
+        }
+        
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 0.8rem;
+        }
+        
+        .btn-icon-only {
+            width: 35px;
+            height: 35px;
+            padding: 0;
+            border-radius: 8px;
+        }
+        
+        .action-btn {
+            width: 30px;
+            height: 30px;
+            padding: 0;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <img src="/images/redlogo.png" alt="Saute and Simmer Logo" class="sidebar-logo">
+        </div>
+        
+        <nav class="sidebar-nav">
+            <div class="nav-section">
+                <div class="nav-section-title">Orders</div>
+                <a href="all_orders.html" class="nav-item">
+                    <span class="nav-icon"><i class="fas fa-shopping-cart"></i></span>
+                    <span>All Orders</span>
+                </a>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-section-title">Inventory</div>
+                <a href="/admin-side/item_mngmnt.html" class="nav-item">
+                    <span class="nav-icon"><i class="fas fa-box"></i></span>
+                    <span>Items</span>
+                </a>
+                <a href="/admin-side/sets_mngmnt.html" class="nav-item">
+                    <span class="nav-icon"><i class="fas fa-layer-group"></i></span>
+                    <span>Sets</span>
+                </a>
+            </div>
+             
+            <div class="nav-section">
+                <div class="nav-section-title">Management</div>
+                <a href="catering_mngmnt.html" class="nav-item">
+                    <span class="nav-icon"><i class="fas fa-concierge-bell"></i></span>
+                    <span>Catering Services</span>
+                </a>
+                <a href="customer_mngmnt.html" class="nav-item">
+                    <span class="nav-icon"><i class="fas fa-users"></i></span>
+                    <span>Customers</span>
+                </a>
+                <a href="location_mngmnt.html" class="nav-item active">
+                    <span class="nav-icon"><i class="fas fa-map-marker-alt"></i></span>
+                    <span>Locations</span>
+                </a>
+                <a href="payment_mngmnt.html" class="nav-item">
+                    <span class="nav-icon"><i class="fas fa-credit-card"></i></span>
+                    <span>Payments</span>
+                </a>
+            </div>
+        </nav>
+        
+        <div class="sidebar-footer">
+            <div class="admin-info">
+                <div class="admin-avatar">A</div>
+                <div>
+                    <div class="admin-name">Admin User</div>
+                    <div class="admin-role">Administrator</div>
+                </div>
+            </div>
+            <button class="logout-btn" onclick="window.location.href='/loginORsignup/login.html'">
+                <i class="fas fa-sign-out-alt"></i>
+            </button>
+        </div>
+    </aside>
+    
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="page-header">
+            <h1 class="page-title">Location Management</h1>
+        </div>
+        
+        <!-- Location Management Section -->
+        <div class="content-card">
+            <div class="card-header">
+                <h2 class="card-title">All Locations</h2>
+            </div>
+            
+            <div class="card-body">
+                <div class="search-filter">
+                    <div class="search-input">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" id="search-input" placeholder="Search locations...">
+                    </div>
+                </div>
+                
+                <table class="locations-table" id="locations-table">
+                    <thead>
+                        <tr>
+                            <th>Location ID</th>
+                            <th>Address</th>
+                            <th>Date of Service</th>
+                            <th>Start Time</th>
+                            <th>End Time</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>LOC-001</td>
+                            <td>Manila Convention Center, Roxas Blvd, Manila</td>
+                            <td>May 15, 2025</td>
+                            <td>9:00 AM</td>
+                            <td>5:00 PM</td>
+                            <td>
+                                <div class="location-actions">
+                                    <button class="btn btn-info action-btn view-location-btn" data-id="LOC-001" title="View Location">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>LOC-002</td>
+                            <td>Quezon City Function Hall, Commonwealth Ave, Quezon City</td>
+                            <td>June 10, 2025</td>
+                            <td>3:00 PM</td>
+                            <td>10:00 PM</td>
+                            <td>
+                                <div class="location-actions">
+                                    <button class="btn btn-info action-btn view-location-btn" data-id="LOC-002" title="View Location">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>LOC-003</td>
+                            <td>Makati Corporate Center, Ayala Ave, Makati</td>
+                            <td>May 25, 2025</td>
+                            <td>6:00 PM</td>
+                            <td>10:00 PM</td>
+                            <td>
+                                <div class="location-actions">
+                                    <button class="btn btn-info action-btn view-location-btn" data-id="LOC-003" title="View Location">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>LOC-004</td>
+                            <td>Pasig Events Place, C. Raymundo Ave, Pasig</td>
+                            <td>June 5, 2025</td>
+                            <td>8:00 AM</td>
+                            <td>4:00 PM</td>
+                            <td>
+                                <div class="location-actions">
+                                    <button class="btn btn-info action-btn view-location-btn" data-id="LOC-004" title="View Location">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>LOC-005</td>
+                            <td>Taguig Banquet Hall, BGC, Taguig</td>
+                            <td>May 20, 2025</td>
+                            <td>7:00 PM</td>
+                            <td>11:00 PM</td>
+                            <td>
+                                <div class="location-actions">
+                                    <button class="btn btn-info action-btn view-location-btn" data-id="LOC-005" title="View Location">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>LOC-006</td>
+                            <td>Alabang Town Center, Alabang, Muntinlupa</td>
+                            <td>June 15, 2025</td>
+                            <td>10:00 AM</td>
+                            <td>6:00 PM</td>
+                            <td>
+                                <div class="location-actions">
+                                    <button class="btn btn-info action-btn view-location-btn" data-id="LOC-006" title="View Location">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>LOC-007</td>
+                            <td>Marikina Events Center, Marikina Heights, Marikina</td>
+                            <td>June 20, 2025</td>
+                            <td>2:00 PM</td>
+                            <td>9:00 PM</td>
+                            <td>
+                                <div class="location-actions">
+                                    <button class="btn btn-info action-btn view-location-btn" data-id="LOC-007" title="View Location">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>LOC-008</td>
+                            <td>Parañaque Grand Ballroom, Dr. A. Santos Ave, Parañaque</td>
+                            <td>July 5, 2025</td>
+                            <td>4:00 PM</td>
+                            <td>12:00 AM</td>
+                            <td>
+                                <div class="location-actions">
+                                    <button class="btn btn-info action-btn view-location-btn" data-id="LOC-008" title="View Location">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+    
+    <!-- View Location Modal -->
+    <div class="modal" id="view-location-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Location Details</h3>
+                <button class="modal-close" id="view-modal-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="location-details">
+                    <div class="location-detail-row">
+                        <div class="location-detail-label">Location ID:</div>
+                        <div class="location-detail-value" id="view-location-id"></div>
+                    </div>
+                    
+                    <div class="location-detail-row">
+                        <div class="location-detail-label">Address:</div>
+                        <div class="location-detail-value" id="view-address"></div>
+                    </div>
+                    
+                    <div class="location-detail-row">
+                        <div class="location-detail-label">Date of Service:</div>
+                        <div class="location-detail-value" id="view-date"></div>
+                    </div>
+                    
+                    <div class="location-detail-row">
+                        <div class="location-detail-label">Start Time:</div>
+                        <div class="location-detail-value" id="view-start-time"></div>
+                    </div>
+                    
+                    <div class="location-detail-row">
+                        <div class="location-detail-label">End Time:</div>
+                        <div class="location-detail-value" id="view-end-time"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="close-view-btn">Close</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Modal functionality
+        const viewLocationModal = document.getElementById('view-location-modal');
+        const viewModalClose = document.getElementById('view-modal-close');
+        const closeViewBtn = document.getElementById('close-view-btn');
+        const viewLocationBtns = document.querySelectorAll('.view-location-btn');
+        
+        // Open View Location Modal
+        viewLocationBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const locationId = btn.getAttribute('data-id');
+                
+                // In a real application, you would fetch the location data from the server
+                // For this demo, we'll use dummy data
+                const dummyData = {
+                    'LOC-001': { 
+                        id: 'LOC-001',
+                        address: 'Manila Convention Center, Roxas Blvd, Manila',
+                        date: 'May 15, 2025',
+                        startTime: '9:00 AM',
+                        endTime: '5:00 PM'
+                    },
+                    'LOC-002': { 
+                        id: 'LOC-002',
+                        address: 'Quezon City Function Hall, Commonwealth Ave, Quezon City',
+                        date: 'June 10, 2025',
+                        startTime: '3:00 PM',
+                        endTime: '10:00 PM'
+                    },
+                    'LOC-003': { 
+                        id: 'LOC-003',
+                        address: 'Makati Corporate Center, Ayala Ave, Makati',
+                        date: 'May 25, 2025',
+                        startTime: '6:00 PM',
+                        endTime: '10:00 PM'
+                    },
+                    'LOC-004': { 
+                        id: 'LOC-004',
+                        address: 'Pasig Events Place, C. Raymundo Ave, Pasig',
+                        date: 'June 5, 2025',
+                        startTime: '8:00 AM',
+                        endTime: '4:00 PM'
+                    },
+                    'LOC-005': { 
+                        id: 'LOC-005',
+                        address: 'Taguig Banquet Hall, BGC, Taguig',
+                        date: 'May 20, 2025',
+                        startTime: '7:00 PM',
+                        endTime: '11:00 PM'
+                    },
+                    'LOC-006': { 
+                        id: 'LOC-006',
+                        address: 'Alabang Town Center, Alabang, Muntinlupa',
+                        date: 'June 15, 2025',
+                        startTime: '10:00 AM',
+                        endTime: '6:00 PM'
+                    },
+                    'LOC-007': { 
+                        id: 'LOC-007',
+                        address: 'Marikina Events Center, Marikina Heights, Marikina',
+                        date: 'June 20, 2025',
+                        startTime: '2:00 PM',
+                        endTime: '9:00 PM'
+                    },
+                    'LOC-008': { 
+                        id: 'LOC-008',
+                        address: 'Parañaque Grand Ballroom, Dr. A. Santos Ave, Parañaque',
+                        date: 'July 5, 2025',
+                        startTime: '4:00 PM',
+                        endTime: '12:00 AM'
+                    }
+                };
+                
+                // If we have dummy data for this location, use it
+                if (dummyData[locationId]) {
+                    const location = dummyData[locationId];
+                    document.getElementById('view-location-id').textContent = location.id;
+                    document.getElementById('view-address').textContent = location.address;
+                    document.getElementById('view-date').textContent = location.date;
+                    document.getElementById('view-start-time').textContent = location.startTime;
+                    document.getElementById('view-end-time').textContent = location.endTime;
+                }
+                
+                viewLocationModal.style.display = 'block';
+                document.body.style.overflow = 'hidden';
+            });
+        });
+        
+        // Close View Location Modal
+        viewModalClose.addEventListener('click', () => {
+            viewLocationModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+        
+        closeViewBtn.addEventListener('click', () => {
+            viewLocationModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+        
+        // Close modal when clicking outside
+        window.addEventListener('click', (event) => {
+            if (event.target === viewLocationModal) {
+                viewLocationModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+        
+        // Search functionality
+        document.getElementById('search-input').addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            const rows = document.querySelectorAll('#locations-table tbody tr');
+            
+            rows.forEach(row => {
+                const id = row.querySelector('td:nth-child(1)').textContent.toLowerCase();
+                const address = row.querySelector('td:nth-child(2)').textContent.toLowerCase();
+                const date = row.querySelector('td:nth-child(3)').textContent.toLowerCase();
+                
+                if (id.includes(searchTerm) || address.includes(searchTerm) || date.includes(searchTerm)) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

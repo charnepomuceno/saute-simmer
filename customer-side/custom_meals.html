@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:;">
+<title>Saute and Simmer - Create Custom Meal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+    :root {
+        --primary-color: #d32f2f;
+        --primary-light: #ff6659;
+        --primary-dark: #9a0007;
+        --secondary-color: #ffebee;
+        --accent-color: #8d6e63;
+        --text-color: #333333;
+        --light-text: #ffffff;
+        --shadow-color: rgba(0, 0, 0, 0.1);
+        --background-color: #f9f9f9;
+    }
+    
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    
+    body {
+        font-family: 'Poppins', sans-serif;
+        background-color: var(--secondary-color);
+        color: var(--text-color);
+        min-height: 100vh;
+    }
+    
+    /* Header Styles */
+    header {
+        background-color: var(--light-text);
+        box-shadow: 0 2px 10px var(--shadow-color);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+    }
+    
+    .header-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 5%;
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+    
+    /* Navigation styles */
+    .nav-container {
+        display: flex;
+        align-items: center;
+        flex-grow: 1;
+    }
+    
+    .logo {
+        height: 50px;
+        margin-right: 40px;
+    }
+    
+    .nav-links {
+        display: flex;
+        list-style: none;
+        margin-left: 0;
+    }
+    
+    .nav-links li {
+        margin-right: 30px;
+    }
+    
+    .nav-links a {
+        text-decoration: none;
+        color: var(--text-color);
+        font-weight: 500;
+        transition: color 0.3s ease;
+        position: relative;
+    }
+    
+    .nav-links a:hover,
+    .nav-links a.active {
+        color: var(--primary-color);
+    }
+    
+    .nav-links a::after {
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: -5px;
+        left: 0;
+        background-color: var(--primary-color);
+        transition: width 0.3s ease;
+    }
+    
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+        width: 100%;
+    }
+    
+    /* Profile dropdown styles */
+    .profile-dropdown {
+        position: relative;
+        display: inline-block;
+    }
+    
+    .profile-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background-color: var(--primary-color);
+        color: var(--light-text);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+    }
+    
+    .profile-icon:hover {
+        background-color: var(--primary-dark);
+    }
+    
+    .dropdown-content {
+        display: none;
+        position: absolute;
+        right: 0;
+        background-color: var(--light-text);
+        min-width: 160px;
+        box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+        z-index: 1;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+    
+    .dropdown-content a {
+        color: var(--text-color);
+        padding: 12px 16px;
+        text-decoration: none;
+        display: block;
+        transition: background-color 0.3s ease;
+    }
+    
+    .dropdown-content a:hover {
+        background-color: #f1f1f1;
+        color: var(--primary-color);
+    }
+    
+    .profile-dropdown:hover .dropdown-content {
+        display: block;
+    }
+    
+    /* Page Header */
+    .page-header {
+        background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('/images/mixmatch.jpg');
+        background-size: cover;
+        background-position: center;
+        color: var(--light-text);
+        padding: 80px 5%;
+        text-align: center;
+    }
+    
+    .page-header-container {
+        max-width: 800px;
+        margin: 0 auto;
+    }
+    
+    .page-header h1 {
+        font-size: 3rem;
+        margin-bottom: 20px;
+    }
+    
+    .page-header p {
+        font-size: 1.2rem;
+        margin-bottom: 0;
+        opacity: 0.9;
+    }
+    
+    /* Custom Meal Builder */
+    .custom-meal-builder {
+        padding: 60px 5%;
+    }
+    
+    .builder-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 350px;
+        gap: 30px;
+    }
+    
+    .meal-categories {
+        background-color: var(--light-text);
+        border-radius: 15px;
+        box-shadow: 0 10px 20px var(--shadow-color);
+        overflow: hidden;
+    }
+    
+    .category-tabs {
+        display: flex;
+        background-color: #f5f5f5;
+        border-bottom: 1px solid #eee;
+    }
+    
+    .category-tab {
+        flex: 1;
+        padding: 15px;
+        text-align: center;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        position: relative;
+    }
+    
+    .category-tab:hover {
+        background-color: #eee;
+    }
+    
+    .category-tab.active {
+        color: var(--primary-color);
+    }
+    
+    .category-tab.active::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background-color: var(--primary-color);
+    }
+    
+    .category-content {
+        padding: 30px;
+        display: none;
+    }
+    
+    .category-content.active {
+        display: block;
+    }
+    
+    .category-description {
+        margin-bottom: 20px;
+        line-height: 1.6;
+    }
+    
+    .items-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 20px;
+    }
+    
+    .item-card {
+        background-color: #f9f9f9;
+        border-radius: 10px;
+        padding: 15px;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        position: relative;
+        border: 2px solid transparent;
+    }
+    
+    .item-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 5px 15px var(--shadow-color);
+    }
+    
+    .item-card.selected {
+        border-color: var(--primary-color);
+        background-color: var(--secondary-color);
+    }
+    
+    .item-name {
+        font-weight: 500;
+        margin-bottom: 5px;
+        color: var(--text-color);
+    }
+    
+    .item-price {
+        color: var(--primary-color);
+        font-weight: 600;
+    }
+    
+    .item-description {
+        margin-top: 10px;
+        font-size: 0.9rem;
+        color: #666;
+    }
+    
+    .item-select {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        width: 20px;
+        height: 20px;
+        border: 2px solid #ddd;
+        border-radius: 50%;
+        transition: all 0.3s ease;
+    }
+    
+    .item-card.selected .item-select {
+        background-color: var(--primary-color);
+        border-color: var(--primary-color);
+    }
+    
+    .item-card.selected .item-select::after {
+        content: '✓';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        color: var(--light-text);
+        font-size: 0.8rem;
+    }
+    
+    /* Order Summary */
+    .order-summary {
+        background-color: var(--light-text);
+        border-radius: 15px;
+        box-shadow: 0 10px 20px var(--shadow-color);
+        padding: 30px;
+        position: sticky;
+        top: 100px;
+        height: fit-content;
+    }
+    
+    .summary-title {
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+        color: var(--primary-color);
+        text-align: center;
+    }
+    
+    .summary-items {
+        margin-bottom: 30px;
+    }
+    
+    .summary-category {
+        margin-bottom: 20px;
+    }
+    
+    .summary-category-title {
+        font-size: 1.1rem;
+        font-weight: 500;
+        margin-bottom: 10px;
+        color: var(--primary-color);
+        display: flex;
+        align-items: center;
+    }
+    
+    .summary-category-title i {
+        margin-right: 10px;
+    }
+    
+    .summary-item {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 8px;
+        padding-bottom: 8px;
+        border-bottom: 1px dashed #eee;
+    }
+    
+    .summary-item:last-child {
+        border-bottom: none;
+    }
+    
+    .summary-item-name {
+        font-size: 0.9rem;
+    }
+    
+    .summary-item-price {
+        font-size: 0.9rem;
+        font-weight: 500;
+    }
+    
+    .quantity-selector {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 20px;
+        padding-bottom: 15px;
+        border-bottom: 2px solid #eee;
+    }
+    
+    .quantity-label {
+        font-weight: 500;
+        font-size: 1.1rem;
+    }
+    
+    .quantity-input-container {
+        display: flex;
+        align-items: center;
+    }
+    
+    .quantity-input {
+        width: 60px;
+        padding: 8px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        text-align: center;
+        font-size: 1rem;
+    }
+    
+    .quantity-controls {
+        display: flex;
+        flex-direction: column;
+        margin-left: 5px;
+    }
+    
+    .quantity-btn {
+        background: none;
+        border: none;
+        font-size: 1.2rem;
+        cursor: pointer;
+        color: var(--primary-color);
+        height: 15px;
+        line-height: 10px;
+    }
+    
+    .summary-total {
+        padding-top: 20px;
+        border-top: 2px solid #eee;
+        margin-bottom: 30px;
+    }
+    
+    .summary-total-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 10px;
+    }
+    
+    .summary-total-label {
+        font-weight: 500;
+    }
+    
+    .summary-total-value {
+        font-weight: 600;
+    }
+    
+    .summary-grand-total {
+        font-size: 1.2rem;
+        color: var(--primary-color);
+    }
+    
+    .summary-actions {
+        text-align: center;
+    }
+    
+    .summary-actions .btn {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+    
+    /* Empty State */
+    .empty-state {
+        text-align: center;
+        padding: 20px;
+        color: #666;
+    }
+    
+    .empty-state i {
+        font-size: 3rem;
+        color: #ddd;
+        margin-bottom: 15px;
+    }
+    
+    /* Button Styles */
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 500;
+        border-radius: 9999px;
+        padding: 0.5rem 1.25rem;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        text-decoration: none;
+    }
+
+    .btn-primary {
+        background: linear-gradient(to right, var(--primary-color), var(--primary-dark));
+        color: var(--light-text);
+        border: none;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn-primary:hover {
+        background: linear-gradient(to right, var(--primary-dark), var(--primary-color));
+        transform: translateY(-2px);
+        box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    .btn-outline {
+        background: transparent;
+        color: var(--primary-color);
+        border: 2px solid var(--primary-color);
+    }
+
+    .btn-outline:hover {
+        background-color: rgba(211, 47, 47, 0.1);
+        transform: translateY(-2px);
+    }
+</style>
+</head>
+<body>
+<!-- Header -->
+<header>
+    <div class="header-container">
+        <div class="nav-container">
+            <img src="/images/redlogo.png" alt="Saute and Simmer Logo" class="logo">
+            
+            <ul class="nav-links" id="nav-links">
+                <li><a href="/customer-side/homepage.html">Home</a></li>
+                <li><a href="/customer-side/meals.html">Meal Sets</a></li>
+                <li><a href="/customer-side/custom_meals.html" class="active">Custom Meals</a></li>
+                <li><a href="/customer-side/orders.html">My Orders</a></li>
+            </ul>
+        </div>
+        
+        <div class="profile-dropdown">
+            <div class="profile-icon">
+                <i class="fas fa-user" aria-hidden="true"></i>
+            </div>
+            <div class="dropdown-content">
+                <a href="/loginORsignup/login.html">Log Out</a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Page Header -->
+<section class="page-header">
+    <div class="page-header-container">
+        <h1>Create Your Custom Meal</h1>
+        <p>Mix and match items to create the perfect catering menu for your event.</p>
+    </div>
+</section>
+
+<!-- Custom Meal Builder -->
+<section class="custom-meal-builder">
+    <div class="builder-container">
+        <div class="meal-categories">
+            <div class="category-tabs" role="tablist">
+                <div class="category-tab active" data-category="snacks" role="tab" tabindex="0" aria-selected="true" aria-controls="snacks-content">AM Snacks</div>
+                <div class="category-tab" data-category="main" role="tab" tabindex="0" aria-selected="false" aria-controls="main-content">Main Courses</div>
+                <div class="category-tab" data-category="sides" role="tab" tabindex="0" aria-selected="false" aria-controls="sides-content">Sides & Desserts</div>
+                <div class="category-tab" data-category="pm-snacks" role="tab" tabindex="0" aria-selected="false" aria-controls="pm-snacks-content">PM Snacks</div>
+            </div>
+            
+            <!-- AM Snacks Category -->
+            <div class="category-content active" id="snacks-content" role="tabpanel" aria-labelledby="snacks-tab">
+                <div class="category-description">
+                    <p>Select your morning snacks. Choose items that will energize your guests for the day ahead.</p>
+                </div>
+                
+                <div class="items-grid">
+                    <div class="item-card" data-item="macaroni-salad" data-price="65" data-category="snacks" data-item-id="1">
+                        <div class="item-name">Macaroni Salad</div>
+                        <div class="item-price">₱65</div>
+                        <div class="item-description">Creamy macaroni pasta with vegetables and dressing.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="pizza-roll" data-price="55" data-category="snacks" data-item-id="2">
+                        <div class="item-name">Pizza Roll</div>
+                        <div class="item-price">₱55</div>
+                        <div class="item-description">Soft bread roll with pizza toppings and cheese.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="tuna-sandwich" data-price="60" data-category="snacks" data-item-id="3">
+                        <div class="item-name">Tuna Sandwich</div>
+                        <div class="item-price">₱60</div>
+                        <div class="item-description">Fresh tuna sandwich with lettuce and mayo.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="banana-fritters" data-price="50" data-category="snacks" data-item-id="4">
+                        <div class="item-name">Banana Fritters</div>
+                        <div class="item-price">₱50</div>
+                        <div class="item-description">Crispy fried bananas with sugar glaze.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="tuna-submarine" data-price="65" data-category="snacks" data-item-id="5">
+                        <div class="item-name">Tuna Submarine</div>
+                        <div class="item-price">₱65</div>
+                        <div class="item-description">Sub sandwich filled with tuna and veggies.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="sweet-potato-fries" data-price="50" data-category="snacks" data-item-id="6">
+                        <div class="item-name">Sweet Potato Fries</div>
+                        <div class="item-price">₱50</div>
+                        <div class="item-description">Crispy sweet potato fries with a hint of cinnamon.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="classic-carbonara" data-price="85" data-category="snacks" data-item-id="7">
+                        <div class="item-name">Classic Carbonara</div>
+                        <div class="item-price">₱85</div>
+                        <div class="item-description">Creamy pasta with bacon and parmesan.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="garlic-bread" data-price="45" data-category="snacks" data-item-id="8">
+                        <div class="item-name">Garlic Bread</div>
+                        <div class="item-price">₱45</div>
+                        <div class="item-description">Toasted bread with garlic butter and herbs.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="german-potato-salad" data-price="65" data-category="snacks" data-item-id="9">
+                        <div class="item-name">German Potato Salad</div>
+                        <div class="item-price">₱65</div>
+                        <div class="item-description">Warm potato salad with bacon and vinegar dressing.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="cheese-sticks" data-price="45" data-category="snacks" data-item-id="10">
+                        <div class="item-name">Cheese Sticks</div>
+                        <div class="item-price">₱45</div>
+                        <div class="item-description">Crispy fried mozzarella sticks with dip.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="sotanghon-guisado" data-price="75" data-category="snacks" data-item-id="11">
+                        <div class="item-name">Sotanghon Guisado</div>
+                        <div class="item-price">₱75</div>
+                        <div class="item-description">Stir-fried glass noodles with vegetables.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="cheese-puto" data-price="50" data-category="snacks" data-item-id="12">
+                        <div class="item-name">Cheese Puto</div>
+                        <div class="item-price">₱50</div>
+                        <div class="item-description">Filipino rice cake topped with cheese.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="pimiento-sandwich" data-price="60" data-category="snacks" data-item-id="13">
+                        <div class="item-name">Pimiento Sandwich</div>
+                        <div class="item-price">₱60</div>
+                        <div class="item-description">Cheesy pimiento filling in soft sandwich bread.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="nachos" data-price="70" data-category="snacks" data-item-id="14">
+                        <div class="item-name">Nachos</div>
+                        <div class="item-price">₱70</div>
+                        <div class="item-description">Crispy nacho chips with meat and cheese sauce.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="bihon-guisado" data-price="70" data-category="snacks" data-item-id="15">
+                        <div class="item-name">Bihon Guisado</div>
+                        <div class="item-price">₱70</div>
+                        <div class="item-description">Stir-fried bihon noodles with vegetables and meat.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="turon" data-price="45" data-category="snacks" data-item-id="16">
+                        <div class="item-name">Turon</div>
+                        <div class="item-price">₱45</div>
+                        <div class="item-description">Caramelized banana wrapped and fried.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="chicken-salad-sandwich" data-price="65" data-category="snacks" data-item-id="17">
+                        <div class="item-name">Chicken Salad Sandwich</div>
+                        <div class="item-price">₱65</div>
+                        <div class="item-description">Chicken sandwich with creamy salad filling.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="potato-fries" data-price="50" data-category="snacks" data-item-id="18">
+                        <div class="item-name">Potato Fries</div>
+                        <div class="item-price">₱50</div>
+                        <div class="item-description">Golden crispy french fries with seasoning.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="toasted-bread" data-price="30" data-category="snacks" data-item-id="19">
+                        <div class="item-name">Toasted Bread</div>
+                        <div class="item-price">₱30</div>
+                        <div class="item-description">Buttered toasted bread slices.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="clubhouse-sandwich" data-price="75" data-category="snacks" data-item-id="20">
+                        <div class="item-name">Clubhouse Sandwich</div>
+                        <div class="item-price">₱75</div>
+                        <div class="item-description">Triple-decker sandwich with chicken and veggies.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="earth-salad" data-price="70" data-category="snacks" data-item-id="21">
+                        <div class="item-name">Earth Salad</div>
+                        <div class="item-price">₱70</div>
+                        <div class="item-description">Mixed greens with light vinaigrette.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="cheeseburger" data-price="90" data-category="snacks" data-item-id="22">
+                        <div class="item-name">Cheeseburger</div>
+                        <div class="item-price">₱90</div>
+                        <div class="item-description">Grilled burger with melted cheese and toppings.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="empanada" data-price="55" data-category="snacks" data-item-id="23">
+                        <div class="item-name">Empanada</div>
+                        <div class="item-price">₱55</div>
+                        <div class="item-description">Savory pastry with meat and vegetable filling.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="pancit-guisado" data-price="75" data-category="snacks" data-item-id="24">
+                        <div class="item-name">Pancit Guisado</div>
+                        <div class="item-price">₱75</div>
+                        <div class="item-description">Stir-fried pancit noodles with mixed toppings.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="jolly-hotdog-sandwich" data-price="60" data-category="snacks" data-item-id="25">
+                        <div class="item-name">Jolly Hotdog Sandwich</div>
+                        <div class="item-price">₱60</div>
+                        <div class="item-description">Hotdog sandwich topped with cheese and ketchup.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="camote-chips" data-price="45" data-category="snacks" data-item-id="26">
+                        <div class="item-name">Camote Chips</div>
+                        <div class="item-price">₱45</div>
+                        <div class="item-description">Crispy thin sweet potato chips.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="ham-cheese-bread" data-price="50" data-category="snacks" data-item-id="27">
+                        <div class="item-name">Ham & Cheese Bread</div>
+                        <div class="item-price">₱50</div>
+                        <div class="item-description">Soft bread filled with ham and cheese.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="bread-roll" data-price="40" data-category="snacks" data-item-id="28">
+                        <div class="item-name">Bread Roll</div>
+                        <div class="item-price">₱40</div>
+                        <div class="item-description">Soft, filled bread roll baked to perfection.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="chicken-macaroni-salad" data-price="70" data-category="snacks" data-item-id="29">
+                        <div class="item-name">Chicken Macaroni Salad</div>
+                        <div class="item-price">₱70</div>
+                        <div class="item-description">Macaroni salad with chicken and creamy dressing.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Main Courses Category -->
+            <div class="category-content" id="main-content" role="tabpanel" aria-labelledby="main-tab">
+                <div class="category-description">
+                    <p>Select your main courses. These hearty dishes will be the centerpiece of your meal.</p>
+                </div>
+                
+                <div class="items-grid">
+                    <div class="item-card" data-item="fish-florentine" data-price="120" data-category="main" data-item-id="1">
+                        <div class="item-name">Fish Florentine</div>
+                        <div class="item-price">₱120</div>
+                        <div class="item-description">Flaky fish fillet baked with creamy spinach and cheese sauce.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="steak-ala-pobre" data-price="150" data-category="main" data-item-id="2">
+                        <div class="item-name">Steak Ala Pobre</div>
+                        <div class="item-price">₱150</div>
+                        <div class="item-description">Tender steak served with a generous amount of garlic and savory sauce.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="buttered-vegetables" data-price="60" data-category="main" data-item-id="3">
+                        <div class="item-name">Buttered Vegetables</div>
+                        <div class="item-price">₱60</div>
+                        <div class="item-description">A colorful medley of fresh vegetables sautéed in rich butter.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="roasted-chicken" data-price="140" data-category="main" data-item-id="4">
+                        <div class="item-name">Roasted Chicken</div>
+                        <div class="item-price">₱140</div>
+                        <div class="item-description">Juicy and flavorful whole roasted chicken, perfect for sharing.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="chopsuey" data-price="65" data-category="main" data-item-id="5">
+                        <div class="item-name">Chopsuey</div>
+                        <div class="item-price">₱65</div>
+                        <div class="item-description">A stir-fried dish with a variety of crisp vegetables and savory sauce.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="honey-orange-pork" data-price="135" data-category="main" data-item-id="6">
+                        <div class="item-name">Honey Orange Pork</div>
+                        <div class="item-price">₱135</div>
+                        <div class="item-description">Tender pork pieces glazed with a sweet and tangy honey-orange sauce.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="grilled-liempo" data-price="130" data-category="main" data-item-id="7">
+                        <div class="item-name">Grilled Liempo</div>
+                        <div class="item-price">₱130</div>
+                        <div class="item-description">Savory pork belly marinated and grilled to perfection.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="laing" data-price="70" data-category="main" data-item-id="8">
+                        <div class="item-name">Laing</div>
+                        <div class="item-price">₱70</div>
+                        <div class="item-description">A rich and flavorful Bicolano dish made with taro leaves and coconut milk.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="pork-salpicao" data-price="145" data-category="main" data-item-id="9">
+                        <div class="item-name">Pork Salpicao</div>
+                        <div class="item-price">₱145</div>
+                        <div class="item-description">Garlic-infused pork tenderloin cubes with a hint of smokiness.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="fried-lumpia" data-price="60" data-category="main" data-item-id="10">
+                        <div class="item-name">Fried Lumpia</div>
+                        <div class="item-price">₱60</div>
+                        <div class="item-description">Crispy and savory Filipino spring rolls, perfect as a starter or side.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="breaded-tonkatsu" data-price="125" data-category="main" data-item-id="11">
+                        <div class="item-name">Breaded Tonkatsu</div>
+                        <div class="item-price">₱125</div>
+                        <div class="item-description">Deep-fried breaded pork cutlet, served with a savory sauce.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="stir-fried-togue-with-tofu" data-price="70" data-category="main" data-item-id="12">
+                        <div class="item-name">Stir-Fried Togue with Tofu</div>
+                        <div class="item-price">₱70</div>
+                        <div class="item-description">A simple yet flavorful stir-fry of bean sprouts and tofu.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="embutido" data-price="100" data-category="main" data-item-id="13">
+                        <div class="item-name">Embutido</div>
+                        <div class="item-price">₱100</div>
+                        <div class="item-description">A flavorful Filipino meatloaf, often served sliced.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="buttered-chicken" data-price="110" data-category="main" data-item-id="14">
+                        <div class="item-name">Buttered Chicken</div>
+                        <div class="item-price">₱110</div>
+                        <div class="item-description">Tender chicken pieces cooked in a rich and savory butter sauce.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="seafood-vegetables" data-price="130" data-category="main" data-item-id="15">
+                        <div class="item-name">Seafood Vegetables</div>
+                        <div class="item-price">₱130</div>
+                        <div class="item-description">A delightful mix of fresh seafood and vibrant vegetables.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="chicken-marsala" data-price="130" data-category="main" data-item-id="16">
+                        <div class="item-name">Chicken Marsala</div>
+                        <div class="item-price">₱130</div>
+                        <div class="item-description">Pan-fried chicken cutlets in a rich mushroom and Marsala wine sauce.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="chicken-cordon-bleu" data-price="140" data-category="main" data-item-id="17">
+                        <div class="item-name">Chicken Cordon Bleu</div>
+                        <div class="item-price">₱140</div>
+                        <div class="item-description">Breaded chicken breast stuffed with ham and cheese, fried to golden perfection.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="pork-caldereta" data-price="135" data-category="main" data-item-id="18">
+                        <div class="item-name">Pork Caldereta</div>
+                        <div class="item-price">₱135</div>
+                        <div class="item-description">A hearty Filipino stew with tender pork, vegetables, and a rich tomato-based sauce.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="fish-fillet" data-price="120" data-category="main" data-item-id="19">
+                        <div class="item-name">Fish Fillet</div>
+                        <div class="item-price">₱120</div>
+                        <div class="item-description">A versatile and light option of pan-fried or grilled fish fillet.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sides & Desserts Category -->
+            <div class="category-content" id="sides-content" role="tabpanel" aria-labelledby="sides-tab">
+                <div class="category-description">
+                    <p>Select your sides and desserts. These complement your main courses and complete the meal.</p>
+                </div>
+                
+                <div class="items-grid">
+                    <div class="item-card" data-item="rice" data-price="30" data-category="sides" data-item-id="1">
+                        <div class="item-name">Rice</div>
+                        <div class="item-price">₱30</div>
+                        <div class="item-description">Steamed white rice, a perfect accompaniment to any meal.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="tropical-fruit-salad" data-price="70" data-category="sides" data-item-id="2">
+                        <div class="item-name">Tropical Fruit Salad</div>
+                        <div class="item-price">₱70</div>
+                        <div class="item-description">A refreshing mix of the freshest tropical fruits.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="mango-tapioca" data-price="75" data-category="sides" data-item-id="3">
+                        <div class="item-name">Mango Tapioca</div>
+                        <div class="item-price">₱75</div>
+                        <div class="item-description">Sweet and chewy tapioca pearls in a creamy mango base.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="fruit-salad" data-price="70" data-category="sides" data-item-id="4">
+                        <div class="item-name">Fruit Salad</div>
+                        <div class="item-price">₱70</div>
+                        <div class="item-description">A delightful medley of seasonal fruits.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="buko-pandan" data-price="75" data-category="sides" data-item-id="5">
+                        <div class="item-name">Buko Pandan</div>
+                        <div class="item-price">₱75</div>
+                        <div class="item-description">A classic Filipino dessert with young coconut and pandan jelly.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="gelatin" data-price="45" data-category="sides" data-item-id="6">
+                        <div class="item-name">Gelatin</div>
+                        <div class="item-price">₱45</div>
+                        <div class="item-description">Sweet and jiggly gelatin, a light and refreshing treat.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="pineapple" data-price="40" data-category="sides" data-item-id="7">
+                        <div class="item-name">Pineapple</div>
+                        <div class="item-price">₱40</div>
+                        <div class="item-description">Sweet and tangy slices of fresh pineapple.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="banana" data-price="30" data-category="sides" data-item-id="8">
+                        <div class="item-name">Banana</div>
+                        <div class="item-price">₱30</div>
+                        <div class="item-description">A single, ripe and sweet banana.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="fresh-fruit" data-price="50" data-category="sides" data-item-id="9">
+                        <div class="item-name">Fresh Fruit</div>
+                        <div class="item-price">₱50</div>
+                        <div class="item-description">A selection of the day's freshest seasonal fruit.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="tropical-fruit-with-almond-jelly" data-price="80" data-category="sides" data-item-id="10">
+                        <div class="item-name">Tropical Fruit with Almond Jelly</div>
+                        <div class="item-price">₱80</div>
+                        <div class="item-description">A delightful combination of tropical fruits and smooth almond jelly.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- PM Snacks Category -->
+            <div class="category-content" id="pm-snacks-content" role="tabpanel" aria-labelledby="pm-snacks-tab">
+                <div class="category-description">
+                    <p>Select your afternoon snacks. These will keep your guests energized throughout the event.</p>
+                </div>
+                
+                <div class="items-grid">
+                    <div class="item-card" data-item="macaroni-salad" data-price="65" data-category="snacks" data-item-id="1">
+                        <div class="item-name">Macaroni Salad</div>
+                        <div class="item-price">₱65</div>
+                        <div class="item-description">Creamy macaroni pasta with vegetables and dressing.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="pizza-roll" data-price="55" data-category="snacks" data-item-id="2">
+                        <div class="item-name">Pizza Roll</div>
+                        <div class="item-price">₱55</div>
+                        <div class="item-description">Soft bread roll with pizza toppings and cheese.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="tuna-sandwich" data-price="60" data-category="snacks" data-item-id="3">
+                        <div class="item-name">Tuna Sandwich</div>
+                        <div class="item-price">₱60</div>
+                        <div class="item-description">Fresh tuna sandwich with lettuce and mayo.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="banana-fritters" data-price="50" data-category="snacks" data-item-id="4">
+                        <div class="item-name">Banana Fritters</div>
+                        <div class="item-price">₱50</div>
+                        <div class="item-description">Crispy fried bananas with sugar glaze.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="tuna-submarine" data-price="65" data-category="snacks" data-item-id="5">
+                        <div class="item-name">Tuna Submarine</div>
+                        <div class="item-price">₱65</div>
+                        <div class="item-description">Sub sandwich filled with tuna and veggies.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="sweet-potato-fries" data-price="50" data-category="snacks" data-item-id="6">
+                        <div class="item-name">Sweet Potato Fries</div>
+                        <div class="item-price">₱50</div>
+                        <div class="item-description">Crispy sweet potato fries with a hint of cinnamon.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="classic-carbonara" data-price="85" data-category="snacks" data-item-id="7">
+                        <div class="item-name">Classic Carbonara</div>
+                        <div class="item-price">₱85</div>
+                        <div class="item-description">Creamy pasta with bacon and parmesan.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="garlic-bread" data-price="45" data-category="snacks" data-item-id="8">
+                        <div class="item-name">Garlic Bread</div>
+                        <div class="item-price">₱45</div>
+                        <div class="item-description">Toasted bread with garlic butter and herbs.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="german-potato-salad" data-price="65" data-category="snacks" data-item-id="9">
+                        <div class="item-name">German Potato Salad</div>
+                        <div class="item-price">₱65</div>
+                        <div class="item-description">Warm potato salad with bacon and vinegar dressing.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="cheese-sticks" data-price="45" data-category="snacks" data-item-id="10">
+                        <div class="item-name">Cheese Sticks</div>
+                        <div class="item-price">₱45</div>
+                        <div class="item-description">Crispy fried mozzarella sticks with dip.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="sotanghon-guisado" data-price="75" data-category="snacks" data-item-id="11">
+                        <div class="item-name">Sotanghon Guisado</div>
+                        <div class="item-price">₱75</div>
+                        <div class="item-description">Stir-fried glass noodles with vegetables.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="cheese-puto" data-price="50" data-category="snacks" data-item-id="12">
+                        <div class="item-name">Cheese Puto</div>
+                        <div class="item-price">₱50</div>
+                        <div class="item-description">Filipino rice cake topped with cheese.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="pimiento-sandwich" data-price="60" data-category="snacks" data-item-id="13">
+                        <div class="item-name">Pimiento Sandwich</div>
+                        <div class="item-price">₱60</div>
+                        <div class="item-description">Cheesy pimiento filling in soft sandwich bread.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="nachos" data-price="70" data-category="snacks" data-item-id="14">
+                        <div class="item-name">Nachos</div>
+                        <div class="item-price">₱70</div>
+                        <div class="item-description">Crispy nacho chips with meat and cheese sauce.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="bihon-guisado" data-price="70" data-category="snacks" data-item-id="15">
+                        <div class="item-name">Bihon Guisado</div>
+                        <div class="item-price">₱70</div>
+                        <div class="item-description">Stir-fried bihon noodles with vegetables and meat.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="turon" data-price="45" data-category="snacks" data-item-id="16">
+                        <div class="item-name">Turon</div>
+                        <div class="item-price">₱45</div>
+                        <div class="item-description">Caramelized banana wrapped and fried.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="chicken-salad-sandwich" data-price="65" data-category="snacks" data-item-id="17">
+                        <div class="item-name">Chicken Salad Sandwich</div>
+                        <div class="item-price">₱65</div>
+                        <div class="item-description">Chicken sandwich with creamy salad filling.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="potato-fries" data-price="50" data-category="snacks" data-item-id="18">
+                        <div class="item-name">Potato Fries</div>
+                        <div class="item-price">₱50</div>
+                        <div class="item-description">Golden crispy french fries with seasoning.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="toasted-bread" data-price="30" data-category="snacks" data-item-id="19">
+                        <div class="item-name">Toasted Bread</div>
+                        <div class="item-price">₱30</div>
+                        <div class="item-description">Buttered toasted bread slices.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="clubhouse-sandwich" data-price="75" data-category="snacks" data-item-id="20">
+                        <div class="item-name">Clubhouse Sandwich</div>
+                        <div class="item-price">₱75</div>
+                        <div class="item-description">Triple-decker sandwich with chicken and veggies.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="earth-salad" data-price="70" data-category="snacks" data-item-id="21">
+                        <div class="item-name">Earth Salad</div>
+                        <div class="item-price">₱70</div>
+                        <div class="item-description">Mixed greens with light vinaigrette.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="cheeseburger" data-price="90" data-category="snacks" data-item-id="22">
+                        <div class="item-name">Cheeseburger</div>
+                        <div class="item-price">₱90</div>
+                        <div class="item-description">Grilled burger with melted cheese and toppings.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="empanada" data-price="55" data-category="snacks" data-item-id="23">
+                        <div class="item-name">Empanada</div>
+                        <div class="item-price">₱55</div>
+                        <div class="item-description">Savory pastry with meat and vegetable filling.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="pancit-guisado" data-price="75" data-category="snacks" data-item-id="24">
+                        <div class="item-name">Pancit Guisado</div>
+                        <div class="item-price">₱75</div>
+                        <div class="item-description">Stir-fried pancit noodles with mixed toppings.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="jolly-hotdog-sandwich" data-price="60" data-category="snacks" data-item-id="25">
+                        <div class="item-name">Jolly Hotdog Sandwich</div>
+                        <div class="item-price">₱60</div>
+                        <div class="item-description">Hotdog sandwich topped with cheese and ketchup.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="camote-chips" data-price="45" data-category="snacks" data-item-id="26">
+                        <div class="item-name">Camote Chips</div>
+                        <div class="item-price">₱45</div>
+                        <div class="item-description">Crispy thin sweet potato chips.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="ham-cheese-bread" data-price="50" data-category="snacks" data-item-id="27">
+                        <div class="item-name">Ham & Cheese Bread</div>
+                        <div class="item-price">₱50</div>
+                        <div class="item-description">Soft bread filled with ham and cheese.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="bread-roll" data-price="40" data-category="snacks" data-item-id="28">
+                        <div class="item-name">Bread Roll</div>
+                        <div class="item-price">₱40</div>
+                        <div class="item-description">Soft, filled bread roll baked to perfection.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                    <div class="item-card" data-item="chicken-macaroni-salad" data-price="70" data-category="snacks" data-item-id="29">
+                        <div class="item-name">Chicken Macaroni Salad</div>
+                        <div class="item-price">₱70</div>
+                        <div class="item-description">Macaroni salad with chicken and creamy dressing.</div>
+                        <div class="item-select" aria-hidden="true"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="order-summary">
+            <h2 class="summary-title">Your Custom Meal</h2>
+            
+            <div class="quantity-selector">
+                <div class="quantity-label">Number of Persons:</div>
+                <div class="quantity-input-container">
+                    <input type="number" id="meal-quantity" class="quantity-input" min="1" value="1" aria-label="Number of persons">
+                    <div class="quantity-controls">
+                        <button class="quantity-btn" id="quantity-up" aria-label="Increase quantity">+</button>
+                        <button class="quantity-btn" id="quantity-down" aria-label="Decrease quantity">-</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="summary-items">
+                <div class="summary-category" id="summary-snacks">
+                    <h3 class="summary-category-title"><i class="fas fa-coffee" aria-hidden="true"></i> AM Snacks</h3>
+                    <div class="summary-category-items">
+                        <div class="empty-state">
+                            <i class="fas fa-utensils" aria-hidden="true"></i>
+                            <p>No items selected yet</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="summary-category" id="summary-main">
+                    <h3 class="summary-category-title"><i class="fas fa-utensils" aria-hidden="true"></i> Main Courses</h3>
+                    <div class="summary-category-items">
+                        <div class="empty-state">
+                            <i class="fas fa-utensils" aria-hidden="true"></i>
+                            <p>No items selected yet</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="summary-category" id="summary-sides">
+                    <h3 class="summary-category-title"><i class="fas fa-apple-alt" aria-hidden="true"></i> Sides & Desserts</h3>
+                    <div class="summary-category-items">
+                        <div class="empty-state">
+                            <i class="fas fa-utensils" aria-hidden="true"></i>
+                            <p>No items selected yet</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="summary-category" id="summary-pm-snacks">
+                    <h3 class="summary-category-title"><i class="fas fa-cookie" aria-hidden="true"></i> PM Snacks</h3>
+                    <div class="summary-category-items">
+                        <div class="empty-state">
+                            <i class="fas fa-utensils" aria-hidden="true"></i>
+                            <p>No items selected yet</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="summary-total">
+                <div class="summary-total-row">
+                    <div class="summary-total-label">Subtotal (per person):</div>
+                    <div class="summary-total-value" id="subtotal">₱0.00</div>
+                </div>
+                
+                <div class="summary-total-row summary-grand-total">
+                    <div class="summary-total-label">Total:</div>
+                    <div class="summary-total-value" id="total">₱0.00</div>
+                </div>
+            </div>
+            
+            <div class="summary-actions">
+                <button class="btn btn-primary" id="proceed-to-checkout">Proceed to Checkout</button>
+                <button class="btn btn-outline" id="reset-selection">Reset Selection</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    // Category tabs functionality
+    const categoryTabs = document.querySelectorAll('.category-tab');
+    const categoryContents = document.querySelectorAll('.category-content');
+    
+    categoryTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            activateTab(tab);
+        });
+        
+        tab.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                activateTab(tab);
+            }
+        });
+    });
+    
+    function activateTab(tab) {
+        // Remove active class from all tabs and contents
+        categoryTabs.forEach(t => {
+            t.classList.remove('active');
+            t.setAttribute('aria-selected', 'false');
+        });
+        categoryContents.forEach(c => c.classList.remove('active'));
+        
+        // Add active class to clicked tab
+        tab.classList.add('active');
+        tab.setAttribute('aria-selected', 'true');
+        
+        // Show corresponding content
+        const category = tab.getAttribute('data-category');
+        const content = document.getElementById(`${category}-content`);
+        content.classList.add('active');
+    }
+    
+    // Item selection functionality
+    const itemCards = document.querySelectorAll('.item-card');
+    const selectedItems = {
+        snacks: [],
+        main: [],
+        sides: [],
+        'pm-snacks': []
+    };
+    
+    itemCards.forEach(card => {
+        card.addEventListener('click', () => {
+            toggleItemSelection(card);
+        });
+        
+        card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                toggleItemSelection(card);
+            }
+        });
+    });
+    
+    function toggleItemSelection(card) {
+        const itemId = card.getAttribute('data-item');
+        const itemPrice = parseFloat(card.getAttribute('data-price'));
+        const itemName = card.querySelector('.item-name').textContent;
+        const itemCategory = card.getAttribute('data-category');
+        const itemDbId = card.getAttribute('data-item-id');
+        
+        // Toggle selection
+        if (card.classList.contains('selected')) {
+            // Remove from selected items
+            card.classList.remove('selected');
+            card.setAttribute('aria-checked', 'false');
+            const index = selectedItems[itemCategory].findIndex(item => item.id === itemId);
+            if (index !== -1) {
+                selectedItems[itemCategory].splice(index, 1);
+            }
+        } else {
+            // Add to selected items
+            card.classList.add('selected');
+            card.setAttribute('aria-checked', 'true');
+            selectedItems[itemCategory].push({
+                id: itemId,
+                name: itemName,
+                price: itemPrice,
+                db_id: itemDbId
+            });
+        }
+        
+        // Update summary
+        updateSummary();
+    }
+    
+    // Update summary function
+    function updateSummary() {
+        // Update AM Snacks
+        updateCategorySummary('snacks', 'summary-snacks');
+        
+        // Update Main Courses
+        updateCategorySummary('main', 'summary-main');
+        
+        // Update Sides & Desserts
+        updateCategorySummary('sides', 'summary-sides');
+        
+        // Update PM Snacks
+        updateCategorySummary('pm-snacks', 'summary-pm-snacks');
+        
+        // Calculate totals
+        calculateTotals();
+    }
+    
+    // Update category summary
+    function updateCategorySummary(category, summaryId) {
+        const summaryContainer = document.getElementById(summaryId).querySelector('.summary-category-items');
+        
+        if (selectedItems[category].length === 0) {
+            summaryContainer.innerHTML = `
+                <div class="empty-state">
+                    <i class="fas fa-utensils" aria-hidden="true"></i>
+                    <p>No items selected yet</p>
+                </div>
+            `;
+        } else {
+            let html = '';
+            selectedItems[category].forEach(item => {
+                html += `
+                    <div class="summary-item" data-item="${item.id}">
+                        <div class="summary-item-name">${item.name}</div>
+                        <div class="summary-item-price">₱${item.price.toFixed(2)}</div>
+                    </div>
+                `;
+            });
+            summaryContainer.innerHTML = html;
+        }
+    }
+    
+    // Calculate totals
+    function calculateTotals() {
+        let subtotalPerPerson = 0;
+        
+        // Calculate subtotal per person
+        Object.values(selectedItems).forEach(category => {
+            category.forEach(item => {
+                subtotalPerPerson += item.price;
+            });
+        });
+        
+        // Get quantity
+        const quantity = parseInt(document.getElementById('meal-quantity').value) || 1;
+        
+        // Calculate total
+        const total = subtotalPerPerson * quantity;
+        
+        // Update summary
+        document.getElementById('subtotal').textContent = `₱${subtotalPerPerson.toFixed(2)}`;
+        document.getElementById('total').textContent = `₱${total.toFixed(2)}`;
+    }
+    
+    // Quantity change event
+    document.getElementById('meal-quantity').addEventListener('change', calculateTotals);
+    document.getElementById('meal-quantity').addEventListener('input', function() {
+        // Ensure the value is at least 1
+        if (this.value < 1) {
+            this.value = 1;
+        }
+        calculateTotals();
+    });
+    
+    // Quantity controls
+    document.getElementById('quantity-up').addEventListener('click', () => {
+        const quantityInput = document.getElementById('meal-quantity');
+        quantityInput.value = parseInt(quantityInput.value) + 1;
+        calculateTotals();
+    });
+    
+    document.getElementById('quantity-down').addEventListener('click', () => {
+        const quantityInput = document.getElementById('meal-quantity');
+        if (parseInt(quantityInput.value) > 1) {
+            quantityInput.value = parseInt(quantityInput.value) - 1;
+            calculateTotals();
+        }
+    });
+    
+    // Reset selection
+    document.getElementById('reset-selection').addEventListener('click', () => {
+        // Clear selected items
+        Object.keys(selectedItems).forEach(category => {
+            selectedItems[category] = [];
+        });
+        
+        // Remove selected class from all items
+        itemCards.forEach(card => {
+            card.classList.remove('selected');
+            card.setAttribute('aria-checked', 'false');
+        });
+        
+        // Reset quantity to 1
+        document.getElementById('meal-quantity').value = 1;
+        
+        // Update summary
+        updateSummary();
+    });
+    
+    // Proceed to checkout
+    document.getElementById('proceed-to-checkout').addEventListener('click', () => {
+        // Check if any items are selected
+        const hasItems = Object.values(selectedItems).some(category => category.length > 0);
+        
+        if (!hasItems) {
+            alert('Please select at least one item before proceeding to checkout.');
+            return;
+        }
+        
+        // Get quantity
+        const quantity = parseInt(document.getElementById('meal-quantity').value) || 1;
+        
+        // Serialize selected items for URL
+        const selectedItemsJson = JSON.stringify(selectedItems);
+        const encodedItems = encodeURIComponent(selectedItemsJson);
+        
+        // Generate CSRF token
+        const csrfToken = generateCSRFToken();
+        
+        // Redirect to orders page
+        window.location.href = `orders.html?custom=true&items=${encodedItems}&quantity=${quantity}&csrf_token=${csrfToken}`;
+    });
+    
+    // Generate CSRF token
+    function generateCSRFToken() {
+        // In a real application, this would be generated server-side
+        // This is just a placeholder for demonstration purposes
+        return 'csrf_' + Math.random().toString(36).substring(2, 15);
+    }
+</script>
+</body>
+</html>
